@@ -5,8 +5,8 @@
   "description": "A browser extension designed to improve productivity by providing an integrated stopwatch and timer. It allows users to easily track time and customize intervals for work and breaks, adapting to their personal workflow.",
   "author": "Guilherme Moura <mouraggui@gmail.com> (https://github.com/glhrmoura)",
   "scripts": {
-    "dev": "webpack serve --config webpack.config.dev.js",
-    "prod": "webpack --config webpack.config.prod.js && rm prod/popup.js.LICENSE.txt"
+    "dev": "webpack serve --config webpack.dev.js",
+    "prod": "webpack --config webpack.prod.js && rm prod/popup.js.LICENSE.txt"
   },
   "keywords": [],
   "license": "ISC",

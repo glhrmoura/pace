@@ -5,18 +5,14 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
   mode: 'production',
-
   devtool: false,
-
   entry: {
     popup: path.resolve(__dirname, 'src/extension/popup/index.tsx'),
   },
-
   output: {
     filename: '[name].js',
     path: path.resolve(__dirname, 'prod'),
   },
-
   module: {
     rules: [
       {
@@ -52,7 +48,6 @@ module.exports = {
       }
     ],
   },
-
   resolve: {
     extensions: ['.js', '.jsx', '.ts', '.tsx'],
     alias: {
@@ -60,7 +55,6 @@ module.exports = {
       '@popup': path.resolve(__dirname, 'src/extension/popup'),
     },
   },
-
   plugins: [
     new HtmlWebpackPlugin({
       filename: 'popup.html',
@@ -70,7 +64,6 @@ module.exports = {
         'src/extension/popup/templates/index.html'
       ),
     }),
-
     new CopyPlugin({
       patterns: [
         {
