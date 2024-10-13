@@ -11,7 +11,7 @@ module.exports = {
   },
   output: {
     filename: '[name].js',
-    path: path.resolve(__dirname, 'dev'),
+    path: path.resolve(__dirname, 'dist:dev'),
   },
   devServer: {
     hot: false,

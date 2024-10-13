@@ -1,5 +1,5 @@
 const path = require('path');
-
+const ZipPlugin = require('zip-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
@@ -11,7 +11,7 @@ module.exports = {
   },
   output: {
     filename: '[name].js',
-    path: path.resolve(__dirname, 'prod'),
+    path: path.resolve(__dirname, 'dist:prod/src'),
   },
   module: {
     rules: [
@@ -73,6 +73,10 @@ module.exports = {
           from: path.resolve(__dirname, 'src/extension/assets'),
         },
       ],
+    }),
+    new ZipPlugin({
+      filename: 'pace.zip',
+      path: path.resolve(__dirname, 'dist:prod'),
     }),
   ],
 };
