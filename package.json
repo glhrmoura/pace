@@ -1,15 +1,12 @@
 {
   "name": "pace",
-  "version": "0.1.0",
-  "main": "index.js",
   "description": "A browser extension designed to improve productivity by providing an integrated stopwatch and timer. It allows users to easily track time and customize intervals for work and breaks, adapting to their personal workflow.",
   "author": "Guilherme Moura <mouraggui@gmail.com> (https://github.com/glhrmoura)",
+  "license": "ISC",
   "scripts": {
     "dev": "webpack serve --config webpack.dev.js",
     "prod": "webpack --config webpack.prod.js && rm dist:prod/src/popup.js.LICENSE.txt"
   },
-  "keywords": [],
-  "license": "ISC",
   "devDependencies": {
     "@types/chrome": "^0.0.240",
     "@types/node": "^20.3.1",
@@ -36,9 +33,7 @@
     "url-loader": "^4.1.1",
     "webpack": "^5.88.0",
     "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^4.15.1"
-  },
-  "dependencies": {
+    "webpack-dev-server": "^4.15.1",
     "zip-webpack-plugin": "^4.0.1"
   }
 }
