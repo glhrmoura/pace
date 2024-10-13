@@ -26,8 +26,8 @@ import { Countdown } from './components/countdown';
 import { TimePicker } from './components/time-picker';
 
 export const TimerTab = () => {
-  const [current, setCurrent] = useState<TimerProps>(null);
   const [list, setList] = useState<TimerProps[]>([]);
+  const [timer, setCurrent] = useState<TimerProps>(null);
 
   const {
     start,
@@ -43,52 +43,9 @@ export const TimerTab = () => {
     TimerService.setCurrent(timer);
   };
 
-  const addListItem = async (item: TimerProps) => {
-    if (!item) return;
-
-    setList((oldList => [...oldList, item]));
-    await TimerService.addListItem(item);
-  };
-
   const resetList = () => {
     setList([]);
     TimerService.resetList();
-  };
-
-  const toMillisecond = (hours, minutes, seconds) => {
-    return (hours * 60 * 60 * 1000) + (minutes * 60 * 1000) + (seconds * 1000);
-  };
-
-  const onStart = (data) => {
-    const { hours, minutes, seconds } = data;
-    const time = toMillisecond(hours, minutes, seconds);
-
-    if (time <= 0) return;
-
-    start(time / 1000);
-    update(new Timer({ startTime: time }));
-  };
-
-  const onPlay = () => {
-    const { played = [] } = current;
-    const updated: TimerProps = {
-      ...current,
-      played: [...played, Date.now()],
-    };
-
-    play();
-    update(updated);
-  };
-
-  const onPause = () => {
-    const { paused = [] } = current;
-    const updated: TimerProps = {
-      ...current,
-      paused: [...paused, Date.now()],
-    };
-
-    pause();
-    update(updated);
   };
 
   const onCancel = () => {
@@ -97,48 +54,84 @@ export const TimerTab = () => {
   };
 
   const onEndTime = async () => {
-    await addListItem(current);
+    await addListItem(timer);
     update(null);
   };
 
-  const init = async () => {
-    const { list = [], current = null } = await TimerService.data();
+  const addListItem = async (item: TimerProps) => {
+    if (!item) return;
+
+    setList((oldList => [...oldList, item]));
+    await TimerService.addListItem(item);
+  };
+
+  const onStart = (data) => {
+    const { hours, minutes, seconds } = data;
+    const time = TimeUtil.toMillisecond(hours, minutes, seconds);
+
+    if (time <= 0) return;
+
+    start(time / 1000);
+    update(new Timer({ start: time }));
+  };
+
+  const onPlay = () => {
+    const now = Date.now();
+    const remaining = timer.remaining;
+
+    play();
+    update({
+      ...timer,
+      pausedAt: 0,
+      remaining: 0,
+      createdAt: now,
+      start: remaining,
+    });
+  };
+
+  const onPause = () => {
+    const now = Date.now();
+    const timeElapsed = now - timer.createdAt;
+    const remaining = timer.start - timeElapsed;
+
+    pause();
+    update({
+      ...timer,
+      remaining,
+      pausedAt: now,
+    });
+  };
+
+  const load = async () => {
+    const { list = [], current: timer = null } = await TimerService.data();
 
     setList(list);
 
-    if (!current) return;
+    if (timer) {
+      let timeElapsed = 0;
 
-    const {
-      startTime,
-      createdAt,
-    } = current;
+      if (timer.pausedAt) {
+        timeElapsed = timer.pausedAt - timer.createdAt;
+      } else {
+        timeElapsed = Date.now() - timer.createdAt;
+      }
 
-    const paused = [...(current.paused || [])];
-    const played = [...(current.played || [])];
+      const remaining = timer.start - timeElapsed;
 
-    const isPaused = played.length < paused.length;
-    const endPoint = isPaused ? paused.pop() : Date.now();
+      if (remaining <= 0) {
+        await addListItem(timer);
+        return update(null);
+      }
 
-    const totalPlayed = played?.reduce((acc, stamp) => acc + stamp, 0);
-    const totalPaused = paused?.reduce((acc, stamp) => acc + stamp, 0);
+      if (timer.pausedAt) setTime(remaining / 1000);
+      else start(remaining / 1000);
 
-    const totalTime = Math.max(0, (endPoint - createdAt) / 1000);
-    const idleTime = Math.max(0, (totalPlayed - totalPaused) / 1000);
-    const timeLeft = Math.max(0, ((startTime / 1000) - totalTime) + idleTime);
-
-    if (timeLeft <= 0) {
-      await addListItem(current);
-      return update(null);
+      update(timer);
     }
-
-    if (isPaused) setTime(timeLeft);
-    else start(timeLeft);
-
-    update(current);
   };
 
   useEffect(() => {
-    init();
+    load();
   }, []);
 
   useEffect(() => {
@@ -148,13 +141,13 @@ export const TimerTab = () => {
 
   return (
     <Container>
-      {current ? (
+      {timer ? (
         <Countdown
           time={time}
           onPlay={onPlay}
           onPause={onPause}
           onCancel={onCancel}
-          playing={current.played.length >= current.paused.length}
+          playing={!timer.pausedAt}
         />
       ) : (
         <>
@@ -173,7 +166,7 @@ export const TimerTab = () => {
               <TimeTotalContainer>
                 <TimeTotalLabel>Total</TimeTotalLabel>
                 <TimeTotalValue>
-                  {TimeUtil.toHHMMSS(list.reduce((acc, { startTime }) => acc + startTime, 0))}
+                  {TimeUtil.toHHMMSS(list.reduce((acc, { start }) => acc + (start / 1000), 0))}
                 </TimeTotalValue>
               </TimeTotalContainer>
               <ResetContainer>
@@ -193,4 +186,3 @@ export const TimerTab = () => {
     </Container>
   );
 };
-

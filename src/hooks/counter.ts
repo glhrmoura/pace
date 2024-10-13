@@ -26,10 +26,9 @@ export const useCounter = ({ initTime = 0, down = false }: UseCounterProps = {})
     interval.current = setInterval(exec, 1000);
   };
 
-  const start = async (startTime = 0) => {
-    setTime(startTime);
+  const start = async (time = 0) => {
+    setTime(time);
     clearInterval(interval.current);
-
     play();
   };
 

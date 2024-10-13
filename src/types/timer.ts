@@ -1,7 +1,7 @@
 export interface TimerProps {
   id?: string;
-  startTime?: number;
+  start?: number;
   createdAt?: number;
-  paused?: number[];
-  played?: number[];
+  pausedAt?: number;
+  remaining?: number;
 }

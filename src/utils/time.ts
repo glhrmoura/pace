@@ -7,6 +7,11 @@ const toHHMMSS = (time) => {
   return [hours, minutes, seconds].map((v) => (v < 10 ? '0' + v : v)).join(':');
 };
 
+const toMillisecond = (hours, minutes, seconds) => {
+  return (hours * 60 * 60 * 1000) + (minutes * 60 * 1000) + (seconds * 1000);
+};
+
 export const TimeUtil = {
   toHHMMSS,
+  toMillisecond,
 };

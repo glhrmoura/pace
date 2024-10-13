@@ -18,7 +18,7 @@ export const TimerItem = ({ item, index }: TimerItemProps) => {
         Session {index + 1}
       </Title>
       <Time>
-        {TimeUtil.toHHMMSS(item.startTime)}
+        {TimeUtil.toHHMMSS(item.start / 1000)}
       </Time>
     </Container>
   );

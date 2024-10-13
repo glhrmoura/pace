@@ -4,22 +4,22 @@ import { genID } from '@/utils/general';
 
 export class Timer implements TimerProps {
   id: string;
-  startTime: number;
+  start: number;
   createdAt: number;
-  played: number[];
-  paused: number[];
+  pausedAt: number;
+  remaining: number;
 
   constructor({
     id = genID(),
-    startTime = 0,
-    played = [],
-    paused = [],
+    start = 0,
+    pausedAt = 0,
+    remaining = 0,
     createdAt = Date.now(),
   }: TimerProps = {} as TimerProps) {
     this.id = id;
-    this.played = played;
-    this.paused = paused;
-    this.startTime = startTime;
+    this.start = start;
+    this.pausedAt = pausedAt;
+    this.remaining = remaining;
     this.createdAt = createdAt;
   }
 }
