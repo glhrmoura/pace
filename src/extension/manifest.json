@@ -1,7 +1,8 @@
 {
     "manifest_version": 3,
-    "name": "Pace",
-    "version": "0.1.0",
+    "name": "Pace: Take control of your time",
+    "description": "A browser extension with stopwatch and timer to track time, customize breaks, and increase productivity through personal workflows.",
+    "version": "0.1.1",
     "action": {
       "default_popup": "popup.html",
       "default_icon": "icons/icon-16.png"
