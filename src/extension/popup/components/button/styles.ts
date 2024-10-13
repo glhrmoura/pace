@@ -49,6 +49,7 @@ export const Container = styled.button<StyleProps>`
     `,
 
     'outline': css`
+      color: #051A2A;
       background-color: transparent;
       border: 1px solid #051A2A;
      `,
