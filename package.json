@@ -1,6 +1,6 @@
 {
   "name": "pace",
-  "description": "A browser extension designed to improve productivity by providing an integrated stopwatch and timer. It allows users to easily track time and customize intervals for work and breaks, adapting to their personal workflow.",
+  "description": "A sleek and intuitive browser extension helps you manage your time efficiently. Featuring a countdown timer and stopwatch, it offers a simple, distraction-free interface tailored to your time management needs.",
   "author": "Guilherme Moura <mouraggui@gmail.com> (https://github.com/glhrmoura)",
   "license": "ISC",
   "scripts": {
