@@ -156,9 +156,5 @@ export const TimerProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 };
 
 export const useTimer = () => {
-  const context = useContext(TimerContext);
-  if (!context) {
-    throw new Error('useTimer must be used within a TimerProvider');
-  }
-  return context;
+  return useContext(TimerContext);
 };

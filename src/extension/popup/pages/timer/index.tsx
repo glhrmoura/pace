@@ -19,7 +19,7 @@ import { TimeUtil } from '@/utils/time';
 import { Countdown } from './components/countdown';
 import { TimePicker } from './components/time-picker';
 
-export const TimerTab = () => {
+export const TimerPage = () => {
   const {
     list,
     timer,

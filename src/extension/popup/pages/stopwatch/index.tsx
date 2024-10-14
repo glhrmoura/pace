@@ -1,8 +1,10 @@
 import React from 'react';
+
 import ReactLoading from 'react-loading';
 import { Button } from '@popup/components/button';
 import { Icon } from '@popup/components/assets/icon';
 import { StopwatchItem } from '@popup/components/stopwatch-item';
+
 import { useStopwatch } from '@/contexts/stopwatch';
 
 import {
@@ -21,7 +23,7 @@ import {
 
 import { TimeUtil } from '@/utils/time';
 
-export const StopwatchTab = () => {
+export const StopwatchPage = () => {
   const {
     loading,
     stopwatch,
@@ -32,8 +34,6 @@ export const StopwatchTab = () => {
     totalTime,
     time,
   } = useStopwatch();
-
-  console.log('loading', loading);
 
   if (loading) {
     return (

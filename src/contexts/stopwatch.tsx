@@ -84,10 +84,7 @@ export const StopwatchProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setTimeout(() => setLoading(false), 500);
   }, [startStopwatch]);
 
-  const totalTime = useMemo(
-    () => stopwatchList.reduce((acc, { endTime = 0 }) => acc + endTime, 0),
-    [stopwatchList]
-  );
+  const totalTime = useMemo( () => stopwatchList.reduce((acc, { endTime = 0 }) => acc + endTime, 0), [stopwatchList]);
 
   useEffect(() => {
     loadStopwatch();
@@ -96,13 +93,13 @@ export const StopwatchProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   return (
     <StopwatchContext.Provider value={{
       loading,
+      time,
+      totalTime,
       stopwatch,
       stopwatchList,
       startStopwatch,
       finishStopwatch,
       resetStopwatchList,
-      totalTime,
-      time, // Adicionando a propriedade time aqui
     }}>
       {children}
     </StopwatchContext.Provider>
@@ -110,9 +107,5 @@ export const StopwatchProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 };
 
 export const useStopwatch = () => {
-  const context = useContext(StopwatchContext);
-  if (!context) {
-    throw new Error('useTimer must be used within a TimerProvider');
-  }
-  return context;
+  return useContext(StopwatchContext);
 };
