@@ -1,7 +1,6 @@
 import React from 'react';
 
+import { Popup } from '@popup/popup';
 import ReactDOM from 'react-dom/client';
-
-import { Popup } from './popup';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(<Popup />);

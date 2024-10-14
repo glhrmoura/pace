@@ -3,7 +3,8 @@ import React from 'react';
 import { Button } from '@popup/components/button';
 import { TimerItem } from '@popup/components/timer-item';
 
-import { useTimer } from '@/contexts/timer';
+import { TimeUtil } from '@/core/utils/time';
+import { useTimer } from '@/core/contexts/timer';
 
 import {
   Container,
@@ -13,8 +14,6 @@ import {
   TimeTotalLabel,
   TimeTotalValue,
 } from './styles';
-
-import { TimeUtil } from '@/utils/time';
 
 import { Countdown } from './components/countdown';
 import { TimePicker } from './components/time-picker';

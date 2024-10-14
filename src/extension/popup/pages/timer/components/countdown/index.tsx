@@ -1,10 +1,9 @@
 import React, { useRef, useEffect } from 'react';
 
 import { Button } from '@popup/components/button';
-
-import { TimeUtil } from '@/utils/time';
-
 import { Icon } from '@popup/components/assets/icon';
+
+import { TimeUtil } from '@/core/utils/time';
 
 import {
   Container,

@@ -5,7 +5,8 @@ import { Button } from '@popup/components/button';
 import { Icon } from '@popup/components/assets/icon';
 import { StopwatchItem } from '@popup/components/stopwatch-item';
 
-import { useStopwatch } from '@/contexts/stopwatch';
+import { TimeUtil } from '@/core/utils/time';
+import { useStopwatch } from '@/core/contexts/stopwatch';
 
 import {
   Container,
@@ -20,8 +21,6 @@ import {
   TimeTotalValue,
   LoadingContainer,
 } from './styles';
-
-import { TimeUtil } from '@/utils/time';
 
 export const StopwatchPage = () => {
   const {

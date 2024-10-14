@@ -5,15 +5,13 @@ import { TimerPage } from '@popup/pages/timer';
 import { Header } from '@popup/components/header';
 import { Icon } from '@popup/components/assets/icon';
 import { StopwatchPage } from '@popup/pages/stopwatch';
+import { Container, Content } from '@popup/popup.styles';
 
-import { TimerProvider } from '@/contexts/timer';
-import { StopwatchProvider } from '@/contexts/stopwatch';
+import { TimerProvider } from '@/core/contexts/timer';
+import { withProvider } from '@/core/hocs/with-provider';
+import { StopwatchProvider } from '@/core/contexts/stopwatch';
 
 import { GlobalStyle } from '@/extension/popup/styles/global';
-
-import { withProvider } from '@/hocs/with-provider';
-
-import { Container, Content } from './popup.styles';
 
 const Component = () => {
   return (

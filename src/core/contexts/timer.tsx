@@ -5,15 +5,11 @@ import React, {
   useEffect
 } from 'react';
 
-import { useCounter } from '@/hooks/counter';
-
-import { Timer } from '@/models/timer';
-
-import { TimerService } from '@/services/timer';
-
-import { TimerProps } from '@/types/timer';
-
-import { TimeUtil } from '@/utils/time';
+import { Timer } from '@/core/models/timer';
+import { TimeUtil } from '@/core/utils/time';
+import { TimerProps } from '@/core/types/timer';
+import { useCounter } from '@/core/hooks/counter';
+import { TimerService } from '@/core/services/timer';
 
 interface TimerContextProps {
   list: TimerProps[];

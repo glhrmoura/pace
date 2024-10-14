@@ -7,13 +7,10 @@ import React, {
   useMemo
 } from 'react';
 
-import { useCounter } from '@/hooks/counter';
-
-import { Stopwatch } from '@/models/stopwatch';
-
-import { StopwatchService } from '@/services/stopwatch';
-
-import { StopwatchProps } from '@/types/stopwatch';
+import { useCounter } from '@/core/hooks/counter';
+import { Stopwatch } from '@/core/models/stopwatch';
+import { StopwatchProps } from '@/core/types/stopwatch';
+import { StopwatchService } from '@/core/services/stopwatch';
 
 interface StopwatchContextProps {
   loading: boolean;

@@ -1,6 +1,5 @@
-import { TimerProps } from '@/types/timer';
-
-import { genID } from '@/utils/general';
+import { genID } from '@/core/utils/general';
+import { TimerProps } from '@/core/types/timer';
 
 export class Timer implements TimerProps {
   id: string;

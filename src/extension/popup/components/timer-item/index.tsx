@@ -1,10 +1,9 @@
 import React from 'react';
 
+import { TimeUtil } from '@/core/utils/time';
+import { TimerProps } from '@/core/types/timer';
+
 import { Container, Title, Time } from './styles';
-
-import { TimerProps } from '@/types/timer';
-
-import { TimeUtil } from '@/utils/time';
 
 interface TimerItemProps {
   index?: number;

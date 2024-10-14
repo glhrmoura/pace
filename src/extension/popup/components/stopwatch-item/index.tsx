@@ -1,8 +1,7 @@
 import React from 'react';
 
-import { StopwatchProps } from '@/types/stopwatch';
-
-import { TimeUtil } from '@/utils/time';
+import { TimeUtil } from '@/core/utils/time';
+import { StopwatchProps } from '@/core/types/stopwatch';
 
 import { Container, Title, Time } from './styles';
 
