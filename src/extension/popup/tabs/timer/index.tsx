@@ -27,7 +27,7 @@ import { TimePicker } from './components/time-picker';
 
 export const TimerTab = () => {
   const [list, setList] = useState<TimerProps[]>([]);
-  const [timer, setCurrent] = useState<TimerProps>(null);
+  const [timer, setTimer] = useState<TimerProps>(null);
 
   const {
     start,
@@ -38,31 +38,31 @@ export const TimerTab = () => {
     setTime,
   } = useCounter({ down: true });
 
-  const update = (timer: TimerProps) => {
-    setCurrent(timer);
-    TimerService.setCurrent(timer);
+  const updateTimer = (timer: TimerProps) => {
+    setTimer(timer);
+    TimerService.setTimer(timer);
   };
 
-  const resetList = () => {
+  const addTimerToList = async (item: TimerProps) => {
+    if (!item) return;
+
+    setList((oldList => [...oldList, item]));
+    await TimerService.addTimerToList(item);
+  };
+
+  const onResetList = () => {
     setList([]);
     TimerService.resetList();
   };
 
   const onCancel = () => {
     finish();
-    update(null);
+    updateTimer(null);
   };
 
-  const onEndTime = async () => {
-    await addListItem(timer);
-    update(null);
-  };
-
-  const addListItem = async (item: TimerProps) => {
-    if (!item) return;
-
-    setList((oldList => [...oldList, item]));
-    await TimerService.addListItem(item);
+  const onEnd = async () => {
+    await addTimerToList(timer);
+    updateTimer(null);
   };
 
   const onStart = (data) => {
@@ -71,8 +71,8 @@ export const TimerTab = () => {
 
     if (time <= 0) return;
 
-    start(time / 1000);
-    update(new Timer({ start: time }));
+    start(time);
+    updateTimer(new Timer({ start: time }));
   };
 
   const onPlay = () => {
@@ -80,7 +80,7 @@ export const TimerTab = () => {
     const remaining = timer.remaining;
 
     play();
-    update({
+    updateTimer({
       ...timer,
       pausedAt: 0,
       remaining: 0,
@@ -95,48 +95,44 @@ export const TimerTab = () => {
     const remaining = timer.start - timeElapsed;
 
     pause();
-    update({
+    updateTimer({
       ...timer,
       remaining,
       pausedAt: now,
     });
   };
 
-  const load = async () => {
+  const loadTimer = async () => {
     const { list = [], current: timer = null } = await TimerService.data();
 
     setList(list);
 
-    if (timer) {
-      let timeElapsed = 0;
+    if (!timer) return;
 
-      if (timer.pausedAt) {
-        timeElapsed = timer.pausedAt - timer.createdAt;
-      } else {
-        timeElapsed = Date.now() - timer.createdAt;
-      }
+    const timeElapsed = timer.pausedAt
+      ? timer.pausedAt - timer.createdAt
+      : Date.now() - timer.createdAt;
 
-      const remaining = timer.start - timeElapsed;
+    const remaining = timer.start - timeElapsed;
 
-      if (remaining <= 0) {
-        await addListItem(timer);
-        return update(null);
-      }
-
-      if (timer.pausedAt) setTime(remaining / 1000);
-      else start(remaining / 1000);
-
-      update(timer);
+    if (remaining <= 0) {
+      await addTimerToList(timer);
+      return updateTimer(null);
     }
+
+    if (timer.pausedAt) setTime(remaining);
+    else start(remaining);
+
+    updateTimer(timer);
   };
 
   useEffect(() => {
-    load();
+    loadTimer();
   }, []);
 
   useEffect(() => {
     if (time > 0) return;
-    onEndTime();
+    onEnd();
   }, [time]);
 
   return (
@@ -174,7 +170,7 @@ export const TimerTab = () => {
                   dense
                   upper
                   variant="dark"
-                  onClick={resetList}
+                  onClick={onResetList}
                 >
                   Reset
                 </Button>

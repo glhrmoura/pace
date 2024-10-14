@@ -2,7 +2,7 @@ import { TimerProps } from '@/types/timer';
 
 interface TimerStorage {
   list: TimerProps[];
-  current: TimerProps;
+  current: TimerProps | null;
 }
 
 const storage: TimerStorage = {
@@ -11,64 +11,47 @@ const storage: TimerStorage = {
 };
 
 const data = async (): Promise<TimerStorage> => {
-  const { timer } = await chrome.storage.local.get('timer');
-
-  return timer;
+  const result = await chrome.storage.local.get('timer');
+  return result.timer || storage;
 };
 
-const getCurrent = async (): Promise<TimerProps> => {
+const getTimer = async (): Promise<TimerProps | undefined> => {
   const { current } = await data();
-
   return current;
 };
 
-const setCurrent = async (timer: TimerProps): Promise<void> => {
-  const { current, ...rest } = await data();
-
-  const updated = {
-    ...rest,
-    current: timer,
-  };
-
+const updateStorage = async (newData: Partial<TimerStorage>) => {
+  const existingData = await data();
+  const updated = { ...existingData, ...newData };
   await chrome.storage.local.set({ timer: updated });
 };
 
-const addListItem = async (timer: TimerProps) => {
-  const { list = [], ...rest } = await data();
-
-  const updated = {
-    ...rest,
-    list: [...list, timer],
-  };
-
-  await chrome.storage.local.set({ timer: updated });
+const setTimer = async (timer: TimerProps): Promise<void> => {
+  await updateStorage({ current: timer });
 };
 
-const resetList = async () => {
-  const { list = [], ...rest } = await data();
-
-  const updated = {
-    ...rest,
-    list: [],
-  };
-
-  await chrome.storage.local.set({ timer: updated });
+const addTimerToList = async (timer: TimerProps): Promise<void> => {
+  const { list } = await data();
+  await updateStorage({ list: [...list, timer] });
 };
 
-const init = async (timer: TimerStorage): Promise<void> => {
-  if (timer) return;
+const resetList = async (): Promise<void> => {
+  await updateStorage({ list: [] });
+};
 
+const init = async (): Promise<void> => {
+  if (await data()) return;
   await chrome.storage.local.set({ timer: storage });
 };
 
 (async () => {
-  init(await data());
+  await init();
 })();
 
 export const TimerService = {
   data,
-  getCurrent,
+  getTimer,
+  setTimer,
+  addTimerToList,
   resetList,
-  setCurrent,
-  addListItem,
 };

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 
 interface UseCounterProps {
   down?: boolean;
@@ -6,16 +6,21 @@ interface UseCounterProps {
 }
 
 export const useCounter = ({ initTime = 0, down = false }: UseCounterProps = {}) => {
-  const interval = useRef(null);
-  const [time, setTime] = useState(initTime);
+  const interval = useRef<NodeJS.Timeout | null>(null);
+  const [time, setTimeState] = useState(initTime / 1000);
+
+  const setTime = (newTime: number) => {
+    setTimeState(newTime / 1000);
+  };
 
   const exec = () => {
-    setTime((crrTime) => {
-      const delta = down ? -1 :  1;
+    setTimeState((crrTime) => {
+      const delta = down ? -1 : 1;
       const value = Math.max(crrTime + delta, 0);
 
-      if (value <= 0) {
+      if (value <= 0 && interval.current) {
         clearInterval(interval.current);
+        interval.current = null;
       }
 
       return value;
@@ -23,23 +28,38 @@ export const useCounter = ({ initTime = 0, down = false }: UseCounterProps = {})
   };
 
   const play = () => {
+    if (interval.current) return;
     interval.current = setInterval(exec, 1000);
   };
 
-  const start = async (time = 0) => {
+  const start = (time = 0) => {
     setTime(time);
-    clearInterval(interval.current);
+    if (interval.current) clearInterval(interval.current);
     play();
   };
 
   const pause = () => {
-    clearInterval(interval.current);
+    if (interval.current) {
+      clearInterval(interval.current);
+      interval.current = null;
+    }
   };
 
-  const finish = async () => {
+  const finish = () => {
     setTime(0);
-    clearInterval(interval.current);
+    if (interval.current) {
+      clearInterval(interval.current);
+      interval.current = null;
+    }
   };
+
+  useEffect(() => {
+    return () => {
+      if (interval.current) {
+        clearInterval(interval.current);
+      }
+    };
+  }, []);
 
   return {
     start,

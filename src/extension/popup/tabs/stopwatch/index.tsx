@@ -1,4 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, {
+  useState,
+  useEffect,
+  useCallback,
+  useMemo
+} from 'react';
 
 import ReactLoading from 'react-loading';
 import { Button } from '@popup/components/button';
@@ -30,30 +35,27 @@ import { StopwatchProps } from '@/types/stopwatch';
 import { TimeUtil } from '@/utils/time';
 
 export const StopwatchTab = () => {
+  const { start, finish, time } = useCounter();
+
   const [loading, setLoading] = useState<boolean>(true);
-  const [stopwatch, setStopwatch] = useState<StopwatchProps>(null);
+  const [stopwatch, setStopwatch] = useState<StopwatchProps | null>(null);
   const [stopwatchList, setStopwatchList] = useState<StopwatchProps[]>([]);
 
-  const {
-    start,
-    finish,
-    time,
-  } = useCounter();
-
-  const startStopwatch = async (time: number = 0, mustCreateStopwatch: boolean = true) => {
+  const startStopwatch = useCallback(async (time: number = 0, mustCreateStopwatch: boolean = true) => {
     start(time);
 
     if (mustCreateStopwatch) {
       const newStopwatch = new Stopwatch();
-
       setStopwatch(newStopwatch);
       StopwatchService.setCurrent(newStopwatch);
     }
 
     chrome.action.setBadgeText({ text: 'ON' });
-  };
+  }, [start]);
 
-  const finishStopwatch = async () => {
+  const finishStopwatch = useCallback(async () => {
+    if (!stopwatch) return;
+
     const newStopwatch = new Stopwatch({
       ...stopwatch,
       endTime: time,
@@ -65,51 +67,42 @@ export const StopwatchTab = () => {
     finish();
     setStopwatch(null);
     setStopwatchList((list) => [...list, newStopwatch]);
-    chrome.action.setBadgeBackgroundColor({ color: '#F7552C' });
+    chrome.action.setBadgeBackgroundColor({ color: '#051A2A' });
     chrome.action.setBadgeText({ text: '' });
-  };
+  }, [stopwatch, time, finish]);
 
-  const resetStopwatchList = () => {
+  const resetStopwatchList = useCallback(() => {
     setStopwatchList([]);
     StopwatchService.resetList();
-  };
+  }, []);
 
-  const init = async () => {
+  const loadStopwatch = useCallback(async () => {
     setLoading(true);
 
-    const {
-      list = [],
-      current = null,
-    } = await StopwatchService.data();
-
+    const { list = [], current = null } = await StopwatchService.data();
     setStopwatchList(list);
     setStopwatch(current);
 
     if (current) {
-      startStopwatch((Date.now() - current.createdAt) / 1000, false);
+      startStopwatch(Date.now() - current.createdAt, false);
     }
 
     setTimeout(() => setLoading(false), 500);
-  };
+  }, [startStopwatch]);
 
-  const onControlClick = () => {
-    if (stopwatch) finishStopwatch();
-    else startStopwatch();
-  };
+  const totalTime = useMemo(
+    () => stopwatchList.reduce((acc, { endTime = 0 }) => acc + endTime, 0),
+    [stopwatchList]
+  );
 
   useEffect(() => {
-    init();
+    loadStopwatch();
   }, []);
 
   if (loading) {
     return (
       <LoadingContainer>
-        <ReactLoading
-          type="cylon"
-          width={50}
-          height={50}
-          color="#F7552C"
-        />
+        <ReactLoading type="cylon" width={50} height={50} color="#F7552C" />
       </LoadingContainer>
     );
   }
@@ -117,39 +110,26 @@ export const StopwatchTab = () => {
   return (
     <Container>
       <CounterContainer>
-        <ControlButton onClick={onControlClick}>
+        <ControlButton onClick={() => stopwatch ? finishStopwatch() : startStopwatch()}>
           {stopwatch ? <Icon.Pause width={20} /> : <Icon.Play width={20} />}
         </ControlButton>
         <TimeCount>
-          <TimeCountContent>
-            {TimeUtil.toHHMMSS(time)}
-          </TimeCountContent>
+          <TimeCountContent>{TimeUtil.toHHMMSS(time)}</TimeCountContent>
         </TimeCount>
       </CounterContainer>
       {Boolean(stopwatchList.length) && (
         <>
-          <ListContainer >
-            {stopwatchList.map((stopwatch, index) => (
-              <StopwatchItem
-                item={stopwatch}
-                index={index}
-                key={stopwatch.id}
-              />
+          <ListContainer>
+            {stopwatchList.map((item, index) => (
+              <StopwatchItem item={item} index={index} key={item.id} />
             ))}
           </ListContainer>
           <TimeTotalContainer>
             <TimeTotalLabel>Total</TimeTotalLabel>
-            <TimeTotalValue>
-              {TimeUtil.toHHMMSS(stopwatchList.reduce((acc, { endTime }) => acc + endTime, 0))}
-            </TimeTotalValue>
+            <TimeTotalValue>{TimeUtil.toHHMMSS(totalTime)}</TimeTotalValue>
           </TimeTotalContainer>
           <ResetContainer>
-            <Button
-              dense
-              upper
-              variant="dark"
-              onClick={resetStopwatchList}
-            >
+            <Button dense upper variant="dark" onClick={resetStopwatchList}>
               Reset
             </Button>
           </ResetContainer>
@@ -158,4 +138,3 @@ export const StopwatchTab = () => {
     </Container>
   );
 };
-

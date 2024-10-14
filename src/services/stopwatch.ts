@@ -2,7 +2,7 @@ import { StopwatchProps } from '@/types/stopwatch';
 
 interface StopwatchStorage {
   list: StopwatchProps[];
-  current: StopwatchProps;
+  current: StopwatchProps | null;
 }
 
 const storage: StopwatchStorage = {
@@ -12,51 +12,34 @@ const storage: StopwatchStorage = {
 
 const data = async (): Promise<StopwatchStorage> => {
   const { stopwatch } = await chrome.storage.local.get('stopwatch');
-
-  return stopwatch;
+  return stopwatch ?? storage;
 };
 
 const setCurrent = async (stopwatch: StopwatchProps): Promise<void> => {
-  const { current, ...rest } = await data();
-
-  const updated = {
-    ...rest,
-    current: stopwatch,
-  };
-
+  const currentData = await data();
+  const updated = { ...currentData, current: stopwatch };
   await chrome.storage.local.set({ stopwatch: updated });
 };
 
-const addListItem = async (stopwatch: StopwatchProps) => {
-  const { list = [], ...rest } = await data();
-
-  const updated = {
-    ...rest,
-    list: [...list, stopwatch],
-  };
-
+const addListItem = async (stopwatch: StopwatchProps): Promise<void> => {
+  const { list, ...rest } = await data();
+  const updated = { ...rest, list: [...list, stopwatch] };
   await chrome.storage.local.set({ stopwatch: updated });
 };
 
-const resetList = async () => {
-  const stopwatch = await data();
-
-  const updated = {
-    ...stopwatch,
-    list: [],
-  };
-
+const resetList = async (): Promise<void> => {
+  const currentData = await data();
+  const updated = { ...currentData, list: [] };
   await chrome.storage.local.set({ stopwatch: updated });
 };
 
-const init = async (stopwatch: StopwatchStorage): Promise<void> => {
-  if (stopwatch) return;
-
+const init = async (): Promise<void> => {
+  if (await data()) return;
   await chrome.storage.local.set({ stopwatch: storage });
 };
 
 (async () => {
-  init(await data());
+  await init();
 })();
 
 export const StopwatchService = {
