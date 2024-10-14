@@ -1,40 +1,34 @@
 import React, {
+  createContext,
+  useContext,
   useState,
   useEffect,
   useCallback,
   useMemo
 } from 'react';
 
-import ReactLoading from 'react-loading';
-import { Button } from '@popup/components/button';
-import { Icon } from '@popup/components/assets/icon';
-import { StopwatchItem } from '@popup/components/stopwatch-item';
-
 import { useCounter } from '@/hooks/counter';
 
 import { Stopwatch } from '@/models/stopwatch';
-
-import {
-  Container,
-  CounterContainer,
-  TimeCount,
-  ControlButton,
-  ListContainer,
-  ResetContainer,
-  TimeCountContent,
-  TimeTotalContainer,
-  TimeTotalLabel,
-  TimeTotalValue,
-  LoadingContainer,
-} from './styles';
 
 import { StopwatchService } from '@/services/stopwatch';
 
 import { StopwatchProps } from '@/types/stopwatch';
 
-import { TimeUtil } from '@/utils/time';
+interface StopwatchContextProps {
+  loading: boolean;
+  stopwatch: StopwatchProps | null;
+  stopwatchList: StopwatchProps[];
+  startStopwatch: (time?: number, mustCreateStopwatch?: boolean) => Promise<void>;
+  finishStopwatch: () => Promise<void>;
+  resetStopwatchList: () => void;
+  totalTime: number;
+  time: number;
+}
 
-export const StopwatchTab = () => {
+const StopwatchContext = createContext<StopwatchContextProps | undefined>(undefined);
+
+export const StopwatchProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { start, finish, time } = useCounter();
 
   const [loading, setLoading] = useState<boolean>(true);
@@ -99,42 +93,26 @@ export const StopwatchTab = () => {
     loadStopwatch();
   }, []);
 
-  if (loading) {
-    return (
-      <LoadingContainer>
-        <ReactLoading type="cylon" width={50} height={50} color="#F7552C" />
-      </LoadingContainer>
-    );
-  }
-
   return (
-    <Container>
-      <CounterContainer>
-        <ControlButton onClick={() => stopwatch ? finishStopwatch() : startStopwatch()}>
-          {stopwatch ? <Icon.Pause width={20} /> : <Icon.Play width={20} />}
-        </ControlButton>
-        <TimeCount>
-          <TimeCountContent>{TimeUtil.toHHMMSS(time)}</TimeCountContent>
-        </TimeCount>
-      </CounterContainer>
-      {Boolean(stopwatchList.length) && (
-        <>
-          <ListContainer>
-            {stopwatchList.map((item, index) => (
-              <StopwatchItem item={item} index={index} key={item.id} />
-            ))}
-          </ListContainer>
-          <TimeTotalContainer>
-            <TimeTotalLabel>Total</TimeTotalLabel>
-            <TimeTotalValue>{TimeUtil.toHHMMSS(totalTime)}</TimeTotalValue>
-          </TimeTotalContainer>
-          <ResetContainer>
-            <Button dense upper variant="dark" onClick={resetStopwatchList}>
-              Reset
-            </Button>
-          </ResetContainer>
-        </>
-      )}
-    </Container>
+    <StopwatchContext.Provider value={{
+      loading,
+      stopwatch,
+      stopwatchList,
+      startStopwatch,
+      finishStopwatch,
+      resetStopwatchList,
+      totalTime,
+      time, // Adicionando a propriedade time aqui
+    }}>
+      {children}
+    </StopwatchContext.Provider>
   );
+};
+
+export const useStopwatch = () => {
+  const context = useContext(StopwatchContext);
+  if (!context) {
+    throw new Error('useTimer must be used within a TimerProvider');
+  }
+  return context;
 };
