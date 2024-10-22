@@ -11,12 +11,12 @@ import { TimerProvider } from '@/core/contexts/timer';
 import { withProvider } from '@/core/hocs/with-provider';
 import { StopwatchProvider } from '@/core/contexts/stopwatch';
 
-import { GlobalStyle } from '@/extension/popup/styles/global';
+import { Global } from '@/extension/popup/styles/global';
 
 const Component = () => {
   return (
     <Container>
-      <GlobalStyle />
+      <Global />
       <Header />
       <Content>
         <Tabs

@@ -1,6 +1,6 @@
 import { createGlobalStyle } from 'styled-components';
 
-export const GlobalStyle = createGlobalStyle`
+export const Global = createGlobalStyle`
   * {
     color: #051A2A;
     font-family: 'Outfit', sans-serif;

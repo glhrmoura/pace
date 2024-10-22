@@ -11,7 +11,7 @@ module.exports = {
   },
   output: {
     filename: '[name].js',
-    path: path.resolve(__dirname, 'dist:dev'),
+    path: path.resolve(__dirname, 'dist/dev'),
   },
   devServer: {
     hot: false,
@@ -67,7 +67,7 @@ module.exports = {
       chunks: ['popup'],
       template: path.resolve(
         __dirname,
-        'src/extension/popup/templates/index.html'
+        'src/extension/popup/popup.template.html'
       ),
     }),
     new CopyPlugin({
