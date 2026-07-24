@@ -1,6 +1,6 @@
-import { Pause, Play } from 'lucide-react'
-import Button from '../../../components/Button'
-import { TimeUtil } from '../../../../shared/utils/time'
+import { Pause, Play, X } from 'lucide-react'
+import Button from '@/popup/components/Button'
+import { TimeUtil } from '@/shared/utils/time'
 
 type CountdownProps = {
   time?: number
@@ -18,27 +18,27 @@ const Countdown = ({
   onCancel = () => {},
 }: CountdownProps) => {
   return (
-    <div className="flex flex-col">
-      <div className="flex flex-1 items-center justify-center rounded-lg bg-grey-light p-3 text-4xl select-none">
-        {TimeUtil.toHHMMSS(time)}
+    <div className="flex flex-col gap-4">
+      <div className="rounded-2xl bg-grey-light px-4 py-8 text-center">
+        <p className="m-0 text-[11px] font-medium tracking-wide text-grey-muted uppercase">
+          {playing ? 'Running' : 'Paused'}
+        </p>
+        <p className="m-0 mt-2 font-mono text-[40px] leading-none font-semibold tracking-tight tabular-nums text-navy">
+          {TimeUtil.toHHMMSS(time)}
+        </p>
       </div>
-      <div className="mt-7 flex gap-4">
-        <Button upper variant="outline" block onClick={onCancel}>
+
+      <div className="grid grid-cols-2 gap-2">
+        <Button variant="outline" block onClick={onCancel}>
+          <X size={16} strokeWidth={2.25} />
           Cancel
         </Button>
-        <Button
-          block
-          upper
-          variant="primary"
-          onClick={playing ? onPause : onPlay}
-          icon={
-            playing ? (
-              <Pause size={10} fill="currentColor" />
-            ) : (
-              <Play size={10} fill="currentColor" />
-            )
-          }
-        >
+        <Button variant="primary" block onClick={playing ? onPause : onPlay}>
+          {playing ? (
+            <Pause size={16} strokeWidth={2.25} />
+          ) : (
+            <Play size={16} strokeWidth={2.25} />
+          )}
           {playing ? 'Pause' : 'Resume'}
         </Button>
       </div>

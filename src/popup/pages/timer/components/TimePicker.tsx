@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Play } from 'lucide-react'
-import Button from '../../../components/Button'
+import { ChevronDown, ChevronUp, Play } from 'lucide-react'
+import Button from '@/popup/components/Button'
 
 type TimePickerProps = {
   onStart?: (data: {
@@ -10,69 +10,87 @@ type TimePickerProps = {
   }) => void
 }
 
+type FieldProps = {
+  label: string
+  value: number
+  max?: number
+  onChange: (value: number) => void
+}
+
+const Field = ({ label, value, max, onChange }: FieldProps) => {
+  const clamp = (next: number) => {
+    if (next < 0) return 0
+    if (typeof max === 'number') return Math.min(next, max)
+    return next
+  }
+
+  const parse = (raw: string) => {
+    const cleaned = raw.replace(/^0(\d+)/g, '$1').replace(/[^0-9]/g, '')
+    return clamp(Number(cleaned || 0))
+  }
+
+  return (
+    <div className="flex flex-1 flex-col items-center gap-2 rounded-2xl bg-grey-light px-2 py-3">
+      <button
+        type="button"
+        aria-label={`Increase ${label}`}
+        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border-none bg-white text-navy outline-none transition hover:text-orange"
+        onClick={() => onChange(clamp(value + 1))}
+      >
+        <ChevronUp size={16} strokeWidth={2.25} />
+      </button>
+      <div className="flex w-full flex-col items-center">
+        <input
+          type="text"
+          value={value}
+          className="w-full border-none bg-transparent text-center font-mono text-[28px] leading-none font-semibold tabular-nums text-navy outline-none"
+          onFocus={({ target }) => target.select()}
+          onChange={({ target }) => onChange(parse(target.value))}
+        />
+        <span className="mt-1.5 text-[10px] font-semibold tracking-wide text-grey-muted uppercase">
+          {label}
+        </span>
+      </div>
+      <button
+        type="button"
+        aria-label={`Decrease ${label}`}
+        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border-none bg-white text-navy outline-none transition hover:text-orange"
+        onClick={() => onChange(clamp(value - 1))}
+      >
+        <ChevronDown size={16} strokeWidth={2.25} />
+      </button>
+    </div>
+  )
+}
+
 const TimePicker = ({ onStart = () => {} }: TimePickerProps) => {
   const [hours, setHours] = useState(0)
   const [minutes, setMinutes] = useState(0)
   const [seconds, setSeconds] = useState(0)
 
-  const start = () => {
-    onStart({
-      hours: Number(hours),
-      minutes: Number(minutes),
-      seconds: Number(seconds),
-    })
-  }
-
-  const max = (value: number, maxVal: number) => Math.min(Number(value), maxVal)
-  const number = (value: string) =>
-    Number(value.replace(/^0(\d+)/g, '$1').replace(/[^0-9]/g, ''))
+  const canStart = hours > 0 || minutes > 0 || seconds > 0
 
   return (
-    <div className="flex flex-col">
-      <h2 className="m-0 text-xs font-normal text-grey-muted">Time:</h2>
-      <div className="mt-2 mb-4 flex items-center gap-2">
-        <div className="relative flex h-[100px] flex-1 flex-col items-center rounded-md bg-grey-light p-4">
-          <span className="mb-1.5 inline-block text-xs font-normal">Hours</span>
-          <input
-            type="text"
-            value={hours}
-            className="h-full w-full border-none bg-grey-light text-center text-[32px] outline-none"
-            onFocus={({ target }) => target.select()}
-            onChange={({ target }) => setHours(number(target.value))}
-          />
-        </div>
-        <div className="relative flex h-[100px] flex-1 flex-col items-center rounded-md bg-grey-light p-4">
-          <span className="mb-1.5 inline-block text-xs font-normal">
-            Minutes
-          </span>
-          <input
-            type="text"
-            value={minutes}
-            className="h-full w-full border-none bg-grey-light text-center text-[32px] outline-none"
-            onFocus={({ target }) => target.select()}
-            onChange={({ target }) =>
-              setMinutes(max(number(target.value), 59))
-            }
-          />
-        </div>
-        <div className="relative flex h-[100px] flex-1 flex-col items-center rounded-md bg-grey-light p-4">
-          <span className="mb-1.5 inline-block text-xs font-normal">
-            Seconds
-          </span>
-          <input
-            type="text"
-            value={seconds}
-            className="h-full w-full border-none bg-grey-light text-center text-[32px] outline-none"
-            onFocus={({ target }) => target.select()}
-            onChange={({ target }) =>
-              setSeconds(max(number(target.value), 59))
-            }
-          />
-        </div>
+    <div className="flex flex-col gap-4">
+      <div className="flex gap-2">
+        <Field label="Hours" value={hours} onChange={setHours} />
+        <Field label="Minutes" value={minutes} max={59} onChange={setMinutes} />
+        <Field label="Seconds" value={seconds} max={59} onChange={setSeconds} />
       </div>
-      <Button variant="primary" onClick={start}>
-        <Play size={12} fill="currentColor" />
-        <span className="ml-3 text-xs uppercase text-white">Start</span>
+      <Button
+        variant="primary"
+        block
+        disabled={!canStart}
+        onClick={() =>
+          onStart({
+            hours: Number(hours),
+            minutes: Number(minutes),
+            seconds: Number(seconds),
+          })
+        }
+      >
+        <Play size={16} strokeWidth={2.25} />
+        Start timer
       </Button>
     </div>
   )

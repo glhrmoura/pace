@@ -10,33 +10,28 @@ const Tabs = ({ tabs, panels }: TabsProps) => {
   const [index, setIndex] = useState(0)
 
   return (
-    <div>
-      <ul className="m-0 flex list-none justify-center p-0">
+    <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-grey-light p-1">
         {tabs.map((tab, itemIndex) => {
           const selected = index === itemIndex
 
           return (
-            <li
+            <button
               key={itemIndex}
-              className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 border-b-2 px-3 py-3 text-xs outline-none ${selected ? 'border-navy' : 'border-transparent'}`}
+              type="button"
+              className={`inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border-none text-xs font-semibold outline-none transition ${selected ? 'bg-white text-navy shadow-sm' : 'bg-transparent text-grey-muted hover:text-navy'}`}
               onClick={() => setIndex(itemIndex)}
             >
-              {tab.icon} {tab.label}
-            </li>
+              {tab.icon}
+              {tab.label}
+            </button>
           )
         })}
-      </ul>
+      </div>
       {panels.map((panel, itemIndex) => {
-        const selected = index === itemIndex
+        if (index !== itemIndex) return null
 
-        return (
-          <div
-            key={itemIndex}
-            className={`overflow-hidden ${selected ? 'h-auto pt-7' : 'h-0'}`}
-          >
-            {panel}
-          </div>
-        )
+        return <div key={itemIndex}>{panel}</div>
       })}
     </div>
   )

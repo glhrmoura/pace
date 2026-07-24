@@ -1,4 +1,4 @@
-import type { TimerProps } from '../types/timer'
+import type { TimerProps } from '@/shared/types/timer'
 
 interface TimerStorage {
   list: TimerProps[]

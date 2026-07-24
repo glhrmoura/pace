@@ -1,9 +1,10 @@
-import Button from '../../components/Button'
-import TimerItem from '../../components/TimerItem'
-import { TimeUtil } from '../../../shared/utils/time'
-import { useTimer } from '../../../shared/contexts/timer'
-import Countdown from './components/Countdown'
-import TimePicker from './components/TimePicker'
+import { RotateCcw, Sigma } from 'lucide-react'
+import Button from '@/popup/components/Button'
+import TimerItem from '@/popup/components/TimerItem'
+import { TimeUtil } from '@/shared/utils/time'
+import { useTimer } from '@/shared/contexts/timer'
+import Countdown from '@/popup/pages/timer/components/Countdown'
+import TimePicker from '@/popup/pages/timer/components/TimePicker'
 
 const TimerPage = () => {
   const {
@@ -17,8 +18,13 @@ const TimerPage = () => {
     resetList,
   } = useTimer()
 
+  const totalSeconds = list.reduce(
+    (acc, item) => acc + (item.duration || item.start || 0) / 1000,
+    0,
+  )
+
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-4">
       {timer ? (
         <Countdown
           time={time}
@@ -31,32 +37,30 @@ const TimerPage = () => {
         <>
           <TimePicker onStart={startTimer} />
           {Boolean(list.length) && (
-            <>
-              <div className="mt-6">
+            <div className="flex flex-col gap-3">
+              <div className="flex max-h-40 flex-col gap-2 overflow-y-auto">
                 {list.map((item, index) => (
                   <TimerItem item={item} index={index} key={item.id} />
                 ))}
               </div>
-              <div className="mt-4 flex justify-between rounded bg-orange p-3">
-                <span className="text-xs font-medium uppercase text-white">
+
+              <div className="flex items-center justify-between rounded-xl bg-orange px-3.5 py-3 text-white">
+                <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+                  <Sigma size={14} strokeWidth={2.25} />
                   Total
-                </span>
-                <span className="text-xs font-bold text-white">
-                  {TimeUtil.toHHMMSS(
-                    list.reduce(
-                      (acc, item) =>
-                        acc + (item.duration || item.start || 0) / 1000,
-                      0,
-                    ),
-                  )}
+                </div>
+                <span className="font-mono text-sm font-bold tabular-nums">
+                  {TimeUtil.toHHMMSS(totalSeconds)}
                 </span>
               </div>
-              <div className="mt-6 flex justify-end">
-                <Button dense upper variant="dark" onClick={resetList}>
+
+              <div className="flex justify-end">
+                <Button dense variant="dark" onClick={resetList}>
+                  <RotateCcw size={14} strokeWidth={2.25} />
                   Reset
                 </Button>
               </div>
-            </>
+            </div>
           )}
         </>
       )}

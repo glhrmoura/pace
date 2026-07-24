@@ -1,8 +1,8 @@
-import { Pause, Play } from 'lucide-react'
-import Button from '../../components/Button'
-import StopwatchItem from '../../components/StopwatchItem'
-import { TimeUtil } from '../../../shared/utils/time'
-import { useStopwatch } from '../../../shared/contexts/stopwatch'
+import { Pause, Play, RotateCcw, Sigma } from 'lucide-react'
+import Button from '@/popup/components/Button'
+import StopwatchItem from '@/popup/components/StopwatchItem'
+import { TimeUtil } from '@/shared/utils/time'
+import { useStopwatch } from '@/shared/contexts/stopwatch'
 
 const StopwatchPage = () => {
   const {
@@ -16,43 +16,55 @@ const StopwatchPage = () => {
   } = useStopwatch()
 
   return (
-    <div className="flex flex-col">
-      <div className="relative flex flex-1 items-center bg-grey-light p-4">
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-4 rounded-2xl bg-grey-light p-4">
         <button
-          className="flex h-[60px] w-[60px] cursor-pointer items-center justify-center rounded-full border-none bg-orange text-white outline-none transition hover:bg-orange-soft"
+          type="button"
+          aria-label={stopwatch ? 'Stop lap' : 'Start stopwatch'}
+          className="flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-orange text-white outline-none transition hover:bg-orange-soft"
           onClick={() => (stopwatch ? finishStopwatch() : startStopwatch())}
         >
           {stopwatch ? (
-            <Pause size={20} fill="currentColor" />
+            <Pause size={22} strokeWidth={2.25} />
           ) : (
-            <Play size={20} fill="currentColor" />
+            <Play size={22} strokeWidth={2.25} className="ml-0.5" />
           )}
         </button>
-        <div className="relative flex flex-1 items-center justify-center select-none text-4xl">
-          {TimeUtil.toHHMMSS(time)}
+        <div className="min-w-0 flex-1">
+          <p className="m-0 text-[11px] font-medium tracking-wide text-grey-muted uppercase">
+            Elapsed
+          </p>
+          <p className="m-0 font-mono text-[34px] leading-none font-semibold tracking-tight tabular-nums text-navy">
+            {TimeUtil.toHHMMSS(time)}
+          </p>
         </div>
       </div>
+
       {Boolean(stopwatchList.length) && (
-        <>
-          <div className="mt-6">
+        <div className="flex flex-col gap-3">
+          <div className="flex max-h-40 flex-col gap-2 overflow-y-auto">
             {stopwatchList.map((item, index) => (
               <StopwatchItem item={item} index={index} key={item.id} />
             ))}
           </div>
-          <div className="mt-4 flex justify-between rounded bg-orange p-3">
-            <span className="text-xs font-medium uppercase text-white">
+
+          <div className="flex items-center justify-between rounded-xl bg-orange px-3.5 py-3 text-white">
+            <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+              <Sigma size={14} strokeWidth={2.25} />
               Total
-            </span>
-            <span className="text-xs font-bold text-white">
+            </div>
+            <span className="font-mono text-sm font-bold tabular-nums">
               {TimeUtil.toHHMMSS(totalTime)}
             </span>
           </div>
-          <div className="mt-6 flex justify-end">
-            <Button dense upper variant="dark" onClick={resetStopwatchList}>
+
+          <div className="flex justify-end">
+            <Button dense variant="dark" onClick={resetStopwatchList}>
+              <RotateCcw size={14} strokeWidth={2.25} />
               Reset
             </Button>
           </div>
-        </>
+        </div>
       )}
     </div>
   )

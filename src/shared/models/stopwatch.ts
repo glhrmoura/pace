@@ -1,5 +1,5 @@
-import { genID } from '../utils/general'
-import type { StopwatchProps } from '../types/stopwatch'
+import { genID } from '@/shared/utils/general'
+import type { StopwatchProps } from '@/shared/types/stopwatch'
 
 export class Stopwatch implements StopwatchProps {
   id: string

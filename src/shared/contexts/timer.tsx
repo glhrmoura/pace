@@ -7,11 +7,11 @@ import {
   useRef,
 } from 'react'
 import type { ReactNode } from 'react'
-import { Timer } from '../models/timer'
-import { TimeUtil } from '../utils/time'
-import type { TimerProps } from '../types/timer'
-import { useCounter } from '../hooks/counter'
-import { TimerService } from '../services/timer'
+import { Timer } from '@/shared/models/timer'
+import { TimeUtil } from '@/shared/utils/time'
+import type { TimerProps } from '@/shared/types/timer'
+import { useCounter } from '@/shared/hooks/counter'
+import { TimerService } from '@/shared/services/timer'
 
 interface TimerContextProps {
   list: TimerProps[]

@@ -1,4 +1,4 @@
-import type { StopwatchProps } from '../types/stopwatch'
+import type { StopwatchProps } from '@/shared/types/stopwatch'
 
 interface StopwatchStorage {
   list: StopwatchProps[]
