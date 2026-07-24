@@ -3,6 +3,9 @@
 @import '@fontsource/outfit/500.css';
 @import '@fontsource/outfit/600.css';
 @import '@fontsource/outfit/700.css';
+@import '@fontsource/geist-mono/500.css';
+@import '@fontsource/geist-mono/600.css';
+@import '@fontsource/geist-mono/700.css';
 
 @theme {
   --color-white: #ffffff;
@@ -17,6 +20,7 @@
   --color-grey-border: #e6e8eb;
   --color-grey-muted: #6b7280;
   --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
 
 * {
