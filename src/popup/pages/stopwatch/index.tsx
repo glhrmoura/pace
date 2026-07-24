@@ -1,4 +1,4 @@
-import { LoaderCircle, Pause, Play } from 'lucide-react'
+import { Pause, Play } from 'lucide-react'
 import Button from '../../components/Button'
 import StopwatchItem from '../../components/StopwatchItem'
 import { TimeUtil } from '../../../shared/utils/time'
@@ -6,7 +6,6 @@ import { useStopwatch } from '../../../shared/contexts/stopwatch'
 
 const StopwatchPage = () => {
   const {
-    loading,
     stopwatch,
     stopwatchList,
     startStopwatch,
@@ -15,18 +14,6 @@ const StopwatchPage = () => {
     totalTime,
     time,
   } = useStopwatch()
-
-  if (loading) {
-    return (
-      <div className="flex justify-center">
-        <LoaderCircle
-          size={40}
-          strokeWidth={2.25}
-          className="animate-spin text-orange"
-        />
-      </div>
-    )
-  }
 
   return (
     <div className="flex flex-col">

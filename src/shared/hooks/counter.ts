@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect, useCallback } from 'react'
 
 interface UseCounterProps {
   down?: boolean
@@ -12,11 +12,17 @@ export const useCounter = ({
   const interval = useRef<ReturnType<typeof setInterval> | null>(null)
   const [time, setTimeState] = useState(initTime / 1000)
 
-  const setTime = (newTime: number) => {
+  const setTime = useCallback((newTime: number) => {
     setTimeState(newTime / 1000)
-  }
+  }, [])
 
-  const exec = () => {
+  const clear = useCallback(() => {
+    if (!interval.current) return
+    clearInterval(interval.current)
+    interval.current = null
+  }, [])
+
+  const exec = useCallback(() => {
     setTimeState((crrTime) => {
       const delta = down ? -1 : 1
       const value = Math.max(crrTime + delta, 0)
@@ -28,41 +34,36 @@ export const useCounter = ({
 
       return value
     })
-  }
+  }, [down])
 
-  const play = () => {
+  const play = useCallback(() => {
     if (interval.current) return
     interval.current = setInterval(exec, 1000)
-  }
+  }, [exec])
 
-  const start = (nextTime = 0) => {
-    setTime(nextTime)
-    if (interval.current) clearInterval(interval.current)
-    play()
-  }
+  const start = useCallback(
+    (nextTime = 0) => {
+      clear()
+      setTime(nextTime)
+      interval.current = setInterval(exec, 1000)
+    },
+    [clear, setTime, exec],
+  )
 
-  const pause = () => {
-    if (interval.current) {
-      clearInterval(interval.current)
-      interval.current = null
-    }
-  }
+  const pause = useCallback(() => {
+    clear()
+  }, [clear])
 
-  const finish = () => {
+  const finish = useCallback(() => {
+    clear()
     setTime(0)
-    if (interval.current) {
-      clearInterval(interval.current)
-      interval.current = null
-    }
-  }
+  }, [clear, setTime])
 
   useEffect(() => {
     return () => {
-      if (interval.current) {
-        clearInterval(interval.current)
-      }
+      clear()
     }
-  }, [])
+  }, [clear])
 
   return {
     start,

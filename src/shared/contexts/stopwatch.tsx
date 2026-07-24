@@ -13,7 +13,6 @@ import type { StopwatchProps } from '../types/stopwatch'
 import { StopwatchService } from '../services/stopwatch'
 
 interface StopwatchContextProps {
-  loading: boolean
   stopwatch: StopwatchProps | null
   stopwatchList: StopwatchProps[]
   startStopwatch: (
@@ -33,7 +32,6 @@ const StopwatchContext = createContext<StopwatchContextProps | undefined>(
 export const StopwatchProvider = ({ children }: { children: ReactNode }) => {
   const { start, finish, time } = useCounter()
 
-  const [loading, setLoading] = useState(true)
   const [stopwatch, setStopwatch] = useState<StopwatchProps | null>(null)
   const [stopwatchList, setStopwatchList] = useState<StopwatchProps[]>([])
 
@@ -75,19 +73,28 @@ export const StopwatchProvider = ({ children }: { children: ReactNode }) => {
     StopwatchService.resetList()
   }, [])
 
-  const loadStopwatch = useCallback(async () => {
-    setLoading(true)
+  useEffect(() => {
+    let cancelled = false
 
-    const { list = [], current = null } = await StopwatchService.data()
-    setStopwatchList(list)
-    setStopwatch(current)
+    const loadStopwatch = async () => {
+      const { list = [], current = null } = await StopwatchService.data()
+      if (cancelled) return
 
-    if (current) {
-      startStopwatch(Date.now() - (current.createdAt || 0), false)
+      setStopwatchList(list)
+      setStopwatch(current)
+
+      if (current) {
+        start(Date.now() - (current.createdAt || 0))
+        chrome.action.setBadgeText({ text: 'ON' })
+      }
     }
 
-    setTimeout(() => setLoading(false), 500)
-  }, [startStopwatch])
+    void loadStopwatch()
+
+    return () => {
+      cancelled = true
+    }
+  }, [start])
 
   const totalTime = useMemo(
     () =>
@@ -95,14 +102,9 @@ export const StopwatchProvider = ({ children }: { children: ReactNode }) => {
     [stopwatchList],
   )
 
-  useEffect(() => {
-    loadStopwatch()
-  }, [])
-
   return (
     <StopwatchContext.Provider
       value={{
-        loading,
         time,
         totalTime,
         stopwatch,
