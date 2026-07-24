@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Timer, Watch } from 'lucide-react'
 import Tabs from '@/popup/components/Tabs'
 import TimerPage from '@/popup/pages/timer'
@@ -8,23 +9,32 @@ import { withProvider } from '@/shared/hocs/with-provider'
 import { StopwatchProvider } from '@/shared/contexts/stopwatch'
 
 const Component = () => {
+  const tabs = useMemo(
+    () => [
+      {
+        id: 'stopwatch',
+        icon: <Watch size={15} strokeWidth={2.25} />,
+        label: 'Stopwatch',
+      },
+      {
+        id: 'timer',
+        icon: <Timer size={15} strokeWidth={2.25} />,
+        label: 'Timer',
+      },
+    ],
+    [],
+  )
+
+  const panels = useMemo(
+    () => [<StopwatchPage key="stopwatch" />, <TimerPage key="timer" />],
+    [],
+  )
+
   return (
     <div className="w-[360px] overflow-hidden bg-white text-navy">
       <Header />
       <main className="p-4">
-        <Tabs
-          panels={[<StopwatchPage />, <TimerPage />]}
-          tabs={[
-            {
-              icon: <Watch size={15} strokeWidth={2.25} />,
-              label: 'Stopwatch',
-            },
-            {
-              icon: <Timer size={15} strokeWidth={2.25} />,
-              label: 'Timer',
-            },
-          ]}
-        />
+        <Tabs panels={panels} tabs={tabs} />
       </main>
     </div>
   )
