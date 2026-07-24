@@ -1,15 +1,24 @@
-import type { SVGProps } from 'react'
+type LogoIconProps = {
+  size?: number
+}
 
-export const Logo = (props: SVGProps<SVGSVGElement>) => {
+const LogoIcon = ({ size = 20 }: LogoIconProps) => {
   return (
     <svg
-      width="117px"
-      height="193px"
-      viewBox="0 0 117 193"
       fill="none"
-      {...props}
+      width={`${size}px`}
+      height={`${size}px`}
+      viewBox="0 0 117 193"
+      xmlns="http://www.w3.org/2000/svg"
     >
-      <rect x="12" y="149" width="92" height="34" fill="white" fillOpacity="0.7" />
+      <rect
+        x="12"
+        y="149"
+        width="92"
+        height="34"
+        fill="white"
+        fillOpacity="0.7"
+      />
       <path
         d="M17 68.5432L99.2447 68.5432L69 90.5432H46.2447L17 68.5432Z"
         fill="white"
@@ -28,3 +37,5 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => {
     </svg>
   )
 }
+
+export default LogoIcon

@@ -1,24 +1,10 @@
-import { Button } from '../../components/button'
-import { Icon } from '../../components/assets/icon'
-import { StopwatchItem } from '../../components/stopwatch-item'
+import { LoaderCircle, Pause, Play } from 'lucide-react'
+import Button from '../../components/Button'
+import StopwatchItem from '../../components/StopwatchItem'
 import { TimeUtil } from '../../../shared/utils/time'
 import { useStopwatch } from '../../../shared/contexts/stopwatch'
-import {
-  Container,
-  CounterContainer,
-  TimeCount,
-  ControlButton,
-  ListContainer,
-  ResetContainer,
-  TimeCountContent,
-  TimeTotalContainer,
-  TimeTotalLabel,
-  TimeTotalValue,
-  LoadingContainer,
-  LoadingSpinner,
-} from './styles'
 
-export const StopwatchPage = () => {
+const StopwatchPage = () => {
   const {
     loading,
     stopwatch,
@@ -32,42 +18,57 @@ export const StopwatchPage = () => {
 
   if (loading) {
     return (
-      <LoadingContainer>
-        <LoadingSpinner />
-      </LoadingContainer>
+      <div className="flex justify-center">
+        <LoaderCircle
+          size={40}
+          strokeWidth={2.25}
+          className="animate-spin text-orange"
+        />
+      </div>
     )
   }
 
   return (
-    <Container>
-      <CounterContainer>
-        <ControlButton
+    <div className="flex flex-col">
+      <div className="relative flex flex-1 items-center bg-grey-light p-4">
+        <button
+          className="flex h-[60px] w-[60px] cursor-pointer items-center justify-center rounded-full border-none bg-orange text-white outline-none transition hover:bg-orange-soft"
           onClick={() => (stopwatch ? finishStopwatch() : startStopwatch())}
         >
-          {stopwatch ? <Icon.Pause width={20} /> : <Icon.Play width={20} />}
-        </ControlButton>
-        <TimeCount>
-          <TimeCountContent>{TimeUtil.toHHMMSS(time)}</TimeCountContent>
-        </TimeCount>
-      </CounterContainer>
+          {stopwatch ? (
+            <Pause size={20} fill="currentColor" />
+          ) : (
+            <Play size={20} fill="currentColor" />
+          )}
+        </button>
+        <div className="relative flex flex-1 items-center justify-center select-none text-4xl">
+          {TimeUtil.toHHMMSS(time)}
+        </div>
+      </div>
       {Boolean(stopwatchList.length) && (
         <>
-          <ListContainer>
+          <div className="mt-6">
             {stopwatchList.map((item, index) => (
               <StopwatchItem item={item} index={index} key={item.id} />
             ))}
-          </ListContainer>
-          <TimeTotalContainer>
-            <TimeTotalLabel>Total</TimeTotalLabel>
-            <TimeTotalValue>{TimeUtil.toHHMMSS(totalTime)}</TimeTotalValue>
-          </TimeTotalContainer>
-          <ResetContainer>
+          </div>
+          <div className="mt-4 flex justify-between rounded bg-orange p-3">
+            <span className="text-xs font-medium uppercase text-white">
+              Total
+            </span>
+            <span className="text-xs font-bold text-white">
+              {TimeUtil.toHHMMSS(totalTime)}
+            </span>
+          </div>
+          <div className="mt-6 flex justify-end">
             <Button dense upper variant="dark" onClick={resetStopwatchList}>
               Reset
             </Button>
-          </ResetContainer>
+          </div>
         </>
       )}
-    </Container>
+    </div>
   )
 }
+
+export default StopwatchPage
