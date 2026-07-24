@@ -1,7 +1,7 @@
 {
   "name": "pace",
   "private": true,
-  "version": "0.1.3",
+  "version": "0.1.5",
   "type": "module",
   "author": "Guilherme Moura <mouraggui@gmail.com> (https://github.com/glhrmoura)",
   "description": "A sleek and intuitive browser extension helps you manage your time efficiently. Featuring a countdown timer and stopwatch, it offers a simple, distraction-free interface tailored to your time management needs.",
@@ -9,8 +9,9 @@
   "scripts": {
     "dev": "vite",
     "bump": "node scripts/bump-version.mjs",
-    "build": "tsc --noEmit && yarn bump && vite build && yarn zip",
-    "zip": "mkdir -p dist.webstore && rm -f dist.webstore/pace.zip && cd dist && zip -r ../dist.webstore/pace.zip .",
+    "build": "tsc --noEmit && vite build",
+    "zip": "yarn bump && yarn build && yarn pack:zip",
+    "pack:zip": "mkdir -p dist.webstore && rm -f dist.webstore/pace.zip && cd dist && zip -r ../dist.webstore/pace.zip .",
     "preview": "vite preview"
   },
   "dependencies": {
