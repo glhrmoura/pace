@@ -44,7 +44,8 @@ const TimerPage = () => {
                 <span className="text-xs font-bold text-white">
                   {TimeUtil.toHHMMSS(
                     list.reduce(
-                      (acc, { start = 0 }) => acc + start / 1000,
+                      (acc, item) =>
+                        acc + (item.duration || item.start || 0) / 1000,
                       0,
                     ),
                   )}

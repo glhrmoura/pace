@@ -3,6 +3,7 @@ import type { TimerProps } from '../types/timer'
 
 export class Timer implements TimerProps {
   id: string
+  duration: number
   start: number
   createdAt: number
   pausedAt: number
@@ -10,13 +11,15 @@ export class Timer implements TimerProps {
 
   constructor({
     id = genID(),
-    start = 0,
+    duration = 0,
+    start = duration,
     pausedAt = 0,
     remaining = 0,
     createdAt = Date.now(),
   }: TimerProps = {} as TimerProps) {
     this.id = id
-    this.start = start
+    this.duration = duration || start
+    this.start = start || duration
     this.pausedAt = pausedAt
     this.remaining = remaining
     this.createdAt = createdAt
