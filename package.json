@@ -1,7 +1,7 @@
 {
   "name": "pace",
   "private": true,
-  "version": "0.1.6",
+  "version": "0.1.7",
   "type": "module",
   "author": "Guilherme Moura <mouraggui@gmail.com> (https://github.com/glhrmoura)",
   "description": "A sleek and intuitive browser extension helps you manage your time efficiently. Featuring a countdown timer and stopwatch, it offers a simple, distraction-free interface tailored to your time management needs.",
