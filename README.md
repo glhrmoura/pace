@@ -7,9 +7,6 @@
 
 ## Pace: Take control of your time
 
-[![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/mnccaclnbfbldadhkfcemlmkceimlhge.svg?style=for-the-badge)](https://chromewebstore.google.com/detail/pace-take-control-of-your/mnccaclnbfbldadhkfcemlmkceimlhge)
-[![Chrome Web Store Rating](https://img.shields.io/chrome-web-store/stars/mnccaclnbfbldadhkfcemlmkceimlhge.svg?color=%23F7552C&style=for-the-badge)](https://chromewebstore.google.com/detail/pace-take-control-of-your/mnccaclnbfbldadhkfcemlmkceimlhge)
-
 Chrome Extension with stopwatch and timer to track time, customize breaks, and increase productivity through personal workflows.
 
 ### Chrome Web Store
