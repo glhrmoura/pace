@@ -7,7 +7,7 @@
 
 ## Pace: Take control of your time
 
-Chrome Extension with stopwatch and timer to track time, customize breaks, and increase productivity through personal workflows.
+Chrome Extension with stopwatch, timer, and pomodoro to track time, customize breaks, and increase productivity through personal workflows.
 
 ### Chrome Web Store
 
