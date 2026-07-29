@@ -19,9 +19,8 @@
     "noUncheckedSideEffectImports": true,
     "resolveJsonModule": true,
     "types": ["chrome", "node"],
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src", "vite.config.ts", "manifest.config.ts", "package.json"]
