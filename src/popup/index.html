@@ -5,6 +5,27 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pace</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 360px;
+        background: #ffffff;
+      }
+
+      #root {
+        width: 360px;
+        min-height: 200px;
+      }
+
+      #root:empty::before {
+        content: '';
+        display: block;
+        height: 53px;
+        background: #f7552c;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
