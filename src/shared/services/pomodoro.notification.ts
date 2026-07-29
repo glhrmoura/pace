@@ -1,30 +1,34 @@
 import type { PomodoroPhase } from '@/shared/types/pomodoro'
+import { translate } from '@/shared/i18n'
 import { PomodoroSound } from '@/shared/services/pomodoro.sound'
+import { SettingsService } from '@/shared/services/settings'
 
-const phaseNotice = (
+const phaseNotice = async (
   completed: PomodoroPhase,
   next: PomodoroPhase,
-): { title: string; message: string } => {
+): Promise<{ title: string; message: string }> => {
+  const { locale } = await SettingsService.get()
+
   if (completed === 'focus') {
     return {
-      title: 'Focus complete',
-      message:
-        next === 'longBreak'
-          ? 'Time for a long break'
-          : 'Time for a short break',
+      title: translate(locale, 'notify.focusTitle'),
+      message: translate(
+        locale,
+        next === 'longBreak' ? 'notify.focusLong' : 'notify.focusShort',
+      ),
     }
   }
 
   if (completed === 'shortBreak') {
     return {
-      title: 'Break over',
-      message: 'Back to focus',
+      title: translate(locale, 'notify.breakTitle'),
+      message: translate(locale, 'notify.breakBody'),
     }
   }
 
   return {
-    title: 'Long break over',
-    message: 'Starting a new cycle',
+    title: translate(locale, 'notify.longBreakTitle'),
+    message: translate(locale, 'notify.longBreakBody'),
   }
 }
 
@@ -32,7 +36,10 @@ const notifyPhaseComplete = async (
   completed: PomodoroPhase,
   next: PomodoroPhase,
 ) => {
-  const { title, message } = phaseNotice(completed, next)
+  const settings = await SettingsService.get()
+  if (!settings.notificationsEnabled) return
+
+  const { title, message } = await phaseNotice(completed, next)
 
   void PomodoroSound.playAlert()
 

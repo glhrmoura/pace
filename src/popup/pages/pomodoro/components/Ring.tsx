@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useSettings } from '@/shared/contexts/settings'
 import type {
-  PomodoroPhase,
   PomodoroSession,
   PomodoroSettings,
 } from '@/shared/types/pomodoro'
@@ -10,12 +10,6 @@ type RingProps = {
   session: PomodoroSession
   settings: PomodoroSettings
   playing: boolean
-}
-
-const phaseCopy: Record<PomodoroPhase, string> = {
-  focus: 'Until break',
-  shortBreak: "It's break time!",
-  longBreak: 'Long break time!',
 }
 
 const formatClock = (seconds: number) => {
@@ -88,6 +82,7 @@ const getProgress = (
 }
 
 const Ring = ({ time, session, settings, playing }: RingProps) => {
+  const { t } = useSettings()
   const size = 236
   const center = size / 2
   const trackStroke = 24
@@ -148,6 +143,13 @@ const Ring = ({ time, session, settings, playing }: RingProps) => {
     { length: Math.max(settings.rounds, 1) },
     (_, i) => i + 1,
   )
+
+  const phaseLabel =
+    session.phase === 'focus'
+      ? t('pomodoro.untilBreak')
+      : session.phase === 'shortBreak'
+        ? t('pomodoro.breakTime')
+        : t('pomodoro.longBreakTime')
 
   return (
     <div className="relative mx-auto flex h-[236px] w-[236px] items-center justify-center">
@@ -251,7 +253,7 @@ const Ring = ({ time, session, settings, playing }: RingProps) => {
           {formatClock(time)}
         </p>
         <p className="m-0 mt-2 text-[12px] font-medium text-grey-muted">
-          {playing ? phaseCopy[session.phase] : 'Paused'}
+          {playing ? phaseLabel : t('common.paused')}
         </p>
       </div>
     </div>

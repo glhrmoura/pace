@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp, Play } from 'lucide-react'
 import Button from '@/popup/components/Button'
+import { useSettings } from '@/shared/contexts/settings'
 import type { PomodoroSettings } from '@/shared/types/pomodoro'
 
 type SetupProps = {
@@ -65,17 +66,19 @@ const Field = ({
 }
 
 const Setup = ({ settings, onChange, onStart }: SetupProps) => {
+  const { t } = useSettings()
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2">
         <Field
-          label="Focus"
+          label={t('pomodoro.focus')}
           value={settings.focusMinutes}
           max={90}
           onChange={(focusMinutes) => onChange({ ...settings, focusMinutes })}
         />
         <Field
-          label="Short"
+          label={t('pomodoro.short')}
           value={settings.shortBreakMinutes}
           max={30}
           onChange={(shortBreakMinutes) =>
@@ -83,7 +86,7 @@ const Setup = ({ settings, onChange, onStart }: SetupProps) => {
           }
         />
         <Field
-          label="Long"
+          label={t('pomodoro.long')}
           value={settings.longBreakMinutes}
           max={60}
           onChange={(longBreakMinutes) =>
@@ -94,12 +97,12 @@ const Setup = ({ settings, onChange, onStart }: SetupProps) => {
 
       <div className="flex items-center justify-between rounded-2xl bg-grey-light px-4 py-3">
         <span className="text-xs font-semibold tracking-wide text-grey-muted uppercase">
-          Rounds
+          {t('pomodoro.rounds')}
         </span>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Decrease rounds"
+            aria-label={t('pomodoro.rounds')}
             className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border-none bg-white text-navy outline-none transition hover:text-orange"
             onClick={() =>
               onChange({
@@ -115,7 +118,7 @@ const Setup = ({ settings, onChange, onStart }: SetupProps) => {
           </span>
           <button
             type="button"
-            aria-label="Increase rounds"
+            aria-label={t('pomodoro.rounds')}
             className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border-none bg-white text-navy outline-none transition hover:text-orange"
             onClick={() =>
               onChange({
@@ -131,7 +134,7 @@ const Setup = ({ settings, onChange, onStart }: SetupProps) => {
 
       <Button variant="primary" block onClick={onStart}>
         <Play size={16} strokeWidth={2.25} />
-        Start pomodoro
+        {t('pomodoro.start')}
       </Button>
     </div>
   )

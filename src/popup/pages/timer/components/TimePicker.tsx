@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown, ChevronUp, Play } from 'lucide-react'
 import Button from '@/popup/components/Button'
+import { useSettings } from '@/shared/contexts/settings'
 
 type TimePickerProps = {
   onStart?: (data: {
@@ -64,6 +65,7 @@ const Field = ({ label, value, max, onChange }: FieldProps) => {
 }
 
 const TimePicker = ({ onStart = () => {} }: TimePickerProps) => {
+  const { t } = useSettings()
   const [hours, setHours] = useState(0)
   const [minutes, setMinutes] = useState(0)
   const [seconds, setSeconds] = useState(0)
@@ -73,9 +75,19 @@ const TimePicker = ({ onStart = () => {} }: TimePickerProps) => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2">
-        <Field label="Hours" value={hours} onChange={setHours} />
-        <Field label="Minutes" value={minutes} max={59} onChange={setMinutes} />
-        <Field label="Seconds" value={seconds} max={59} onChange={setSeconds} />
+        <Field label={t('timer.hours')} value={hours} onChange={setHours} />
+        <Field
+          label={t('timer.minutes')}
+          value={minutes}
+          max={59}
+          onChange={setMinutes}
+        />
+        <Field
+          label={t('timer.seconds')}
+          value={seconds}
+          max={59}
+          onChange={setSeconds}
+        />
       </div>
       <Button
         variant="primary"
@@ -90,7 +102,7 @@ const TimePicker = ({ onStart = () => {} }: TimePickerProps) => {
         }
       >
         <Play size={16} strokeWidth={2.25} />
-        Start timer
+        {t('timer.start')}
       </Button>
     </div>
   )

@@ -1,12 +1,14 @@
 import { RotateCcw, Sigma } from 'lucide-react'
 import Button from '@/popup/components/Button'
 import TimerItem from '@/popup/components/TimerItem'
+import { useSettings } from '@/shared/contexts/settings'
 import { TimeUtil } from '@/shared/utils/time'
 import { useTimer } from '@/shared/contexts/timer'
 import Countdown from '@/popup/pages/timer/components/Countdown'
 import TimePicker from '@/popup/pages/timer/components/TimePicker'
 
 const TimerPage = () => {
+  const { t } = useSettings()
   const {
     list,
     timer,
@@ -47,7 +49,7 @@ const TimerPage = () => {
               <div className="flex items-center justify-between rounded-xl bg-orange px-3.5 py-3 text-white">
                 <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
                   <Sigma size={14} strokeWidth={2.25} />
-                  Total
+                  {t('common.total')}
                 </div>
                 <span className="font-sans text-sm font-bold tabular-nums">
                   {TimeUtil.toHHMMSS(totalSeconds)}
@@ -57,7 +59,7 @@ const TimerPage = () => {
               <div className="flex justify-end">
                 <Button dense variant="dark" onClick={resetList}>
                   <RotateCcw size={14} strokeWidth={2.25} />
-                  Reset
+                  {t('common.reset')}
                 </Button>
               </div>
             </div>
