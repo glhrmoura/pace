@@ -63,10 +63,17 @@ const Tabs = ({ tabs, panels }: TabsProps) => {
     void setActiveTab(id)
   }
 
+  const tabGridStyle = {
+    gridTemplateColumns: `repeat(${tabs.length || 1}, minmax(0, 1fr))`,
+  }
+
   if (!activeId) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="grid h-10 grid-cols-2 gap-1 rounded-xl bg-grey-light p-1" />
+        <div
+          className="grid h-10 gap-1 rounded-xl bg-grey-light p-1"
+          style={tabGridStyle}
+        />
       </div>
     )
   }
@@ -78,7 +85,10 @@ const Tabs = ({ tabs, panels }: TabsProps) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-grey-light p-1">
+      <div
+        className="grid gap-1 rounded-xl bg-grey-light p-1"
+        style={tabGridStyle}
+      >
         {tabs.map((tab) => {
           const selected = tab.id === activeId
 
@@ -86,7 +96,7 @@ const Tabs = ({ tabs, panels }: TabsProps) => {
             <button
               key={tab.id}
               type="button"
-              className={`inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border-none text-xs font-semibold outline-none transition ${selected ? 'bg-white text-navy shadow-sm' : 'bg-transparent text-grey-muted hover:text-navy'}`}
+              className={`inline-flex h-10 cursor-pointer items-center justify-center gap-1 rounded-lg border-none px-1 text-[11px] font-semibold outline-none transition ${selected ? 'bg-white text-navy shadow-sm' : 'bg-transparent text-grey-muted hover:text-navy'}`}
               onClick={() => selectTab(tab.id)}
             >
               {tab.icon}
