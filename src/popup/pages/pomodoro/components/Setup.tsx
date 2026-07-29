@@ -44,7 +44,7 @@ const Field = ({
         <input
           type="text"
           value={value}
-          className="w-full border-none bg-transparent text-center font-mono text-[28px] leading-none font-semibold tabular-nums text-navy outline-none"
+          className="w-full border-none bg-transparent text-center font-sans text-[28px] leading-none font-semibold tabular-nums text-navy outline-none"
           onFocus={({ target }) => target.select()}
           onChange={({ target }) => onChange(parse(target.value))}
         />
@@ -110,7 +110,7 @@ const Setup = ({ settings, onChange, onStart }: SetupProps) => {
           >
             <ChevronDown size={16} strokeWidth={2.25} />
           </button>
-          <span className="w-6 text-center font-mono text-lg font-semibold tabular-nums text-navy">
+          <span className="w-6 text-center font-sans text-lg font-semibold tabular-nums text-navy">
             {settings.rounds}
           </span>
           <button

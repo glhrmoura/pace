@@ -16,7 +16,7 @@ const TimerItem = ({ item, index = 0 }: TimerItemProps) => {
         <Hourglass size={14} strokeWidth={2.25} className="text-orange" />
         Session {index + 1}
       </div>
-      <span className="font-mono text-sm font-semibold tabular-nums text-grey-muted">
+      <span className="font-sans text-sm font-semibold tabular-nums text-grey-muted">
         {TimeUtil.toHHMMSS(duration / 1000)}
       </span>
     </div>

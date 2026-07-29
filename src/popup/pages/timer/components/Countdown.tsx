@@ -23,7 +23,7 @@ const Countdown = ({
         <p className="m-0 text-[11px] font-medium tracking-wide text-grey-muted uppercase">
           {playing ? 'Running' : 'Paused'}
         </p>
-        <p className="m-0 mt-2 font-mono text-[40px] leading-none font-semibold tracking-tight tabular-nums text-navy">
+        <p className="m-0 mt-2 font-sans text-[40px] leading-none font-semibold tracking-tight tabular-nums text-navy">
           {TimeUtil.toHHMMSS(time)}
         </p>
       </div>

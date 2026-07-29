@@ -234,7 +234,7 @@ const Ring = ({
       </svg>
 
       <div className="relative z-10 flex h-[148px] w-[148px] flex-col items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(5,26,42,0.08)]">
-        <p className="m-0 font-mono text-[42px] leading-none font-semibold tracking-tight tabular-nums text-navy">
+        <p className="m-0 font-sans text-[42px] leading-none font-semibold tracking-tight tabular-nums text-navy">
           {formatClock(time)}
         </p>
         <p className="m-0 mt-2 text-[12px] font-medium text-grey-muted">

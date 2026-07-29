@@ -43,7 +43,7 @@ const Field = ({ label, value, max, onChange }: FieldProps) => {
         <input
           type="text"
           value={value}
-          className="w-full border-none bg-transparent text-center font-mono text-[28px] leading-none font-semibold tabular-nums text-navy outline-none"
+          className="w-full border-none bg-transparent text-center font-sans text-[28px] leading-none font-semibold tabular-nums text-navy outline-none"
           onFocus={({ target }) => target.select()}
           onChange={({ target }) => onChange(parse(target.value))}
         />

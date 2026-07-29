@@ -34,7 +34,7 @@ const StopwatchPage = () => {
           <p className="m-0 text-[11px] font-medium tracking-wide text-grey-muted uppercase">
             Elapsed
           </p>
-          <p className="m-0 font-mono text-[34px] leading-none font-semibold tracking-tight tabular-nums text-navy">
+          <p className="m-0 font-sans text-[34px] leading-none font-semibold tracking-tight tabular-nums text-navy">
             {TimeUtil.toHHMMSS(time)}
           </p>
         </div>
@@ -53,7 +53,7 @@ const StopwatchPage = () => {
               <Sigma size={14} strokeWidth={2.25} />
               Total
             </div>
-            <span className="font-mono text-sm font-bold tabular-nums">
+            <span className="font-sans text-sm font-bold tabular-nums">
               {TimeUtil.toHHMMSS(totalTime)}
             </span>
           </div>

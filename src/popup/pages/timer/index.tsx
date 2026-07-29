@@ -49,7 +49,7 @@ const TimerPage = () => {
                   <Sigma size={14} strokeWidth={2.25} />
                   Total
                 </div>
-                <span className="font-mono text-sm font-bold tabular-nums">
+                <span className="font-sans text-sm font-bold tabular-nums">
                   {TimeUtil.toHHMMSS(totalSeconds)}
                 </span>
               </div>

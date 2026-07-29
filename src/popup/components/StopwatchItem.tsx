@@ -14,7 +14,7 @@ const StopwatchItem = ({ item, index = 0 }: StopwatchItemProps) => {
         <Flag size={14} strokeWidth={2.25} className="text-orange" />
         Lap {index + 1}
       </div>
-      <span className="font-mono text-sm font-semibold tabular-nums text-grey-muted">
+      <span className="font-sans text-sm font-semibold tabular-nums text-grey-muted">
         {TimeUtil.toHHMMSS(item.endTime || 0)}
       </span>
     </div>
