@@ -15,7 +15,8 @@ type TabsProps = {
 
 const Tabs = ({ tabs, panels }: TabsProps) => {
   const defaultId = tabs[0]?.id ?? ''
-  const [activeId, setActiveId] = useState<string | null>(null)
+  const [activeId, setActiveId] = useState(defaultId)
+  const [hydrated, setHydrated] = useState(false)
   const tabIds = useMemo(() => tabs.map((tab) => tab.id), [tabs])
 
   useEffect(() => {
@@ -27,6 +28,7 @@ const Tabs = ({ tabs, panels }: TabsProps) => {
 
       const isValid = storedId !== null && tabIds.includes(storedId)
       setActiveId(isValid ? storedId : defaultId)
+      setHydrated(true)
     }
 
     void load()
@@ -37,7 +39,7 @@ const Tabs = ({ tabs, panels }: TabsProps) => {
   }, [defaultId, tabIds])
 
   useEffect(() => {
-    if (!activeId) return
+    if (!hydrated) return
 
     const persist = () => {
       void setActiveTab(activeId)
@@ -56,7 +58,7 @@ const Tabs = ({ tabs, panels }: TabsProps) => {
       window.removeEventListener('pagehide', persist)
       document.removeEventListener('visibilitychange', onVisibilityChange)
     }
-  }, [activeId])
+  }, [activeId, hydrated])
 
   const selectTab = (id: string) => {
     setActiveId(id)
@@ -65,17 +67,6 @@ const Tabs = ({ tabs, panels }: TabsProps) => {
 
   const tabGridStyle = {
     gridTemplateColumns: `repeat(${tabs.length || 1}, minmax(0, 1fr))`,
-  }
-
-  if (!activeId) {
-    return (
-      <div className="flex flex-col gap-4">
-        <div
-          className="grid h-10 gap-1 rounded-xl bg-grey-light p-1"
-          style={tabGridStyle}
-        />
-      </div>
-    )
   }
 
   const index = Math.max(

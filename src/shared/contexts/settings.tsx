@@ -9,12 +9,10 @@ import {
 import type { ReactNode } from 'react'
 import { translate } from '@/shared/i18n'
 import type { MessageKey } from '@/shared/i18n/types'
-import { SettingsService } from '@/shared/services/settings'
 import {
-  DEFAULT_APP_SETTINGS,
-  type AppLocale,
-  type AppSettings,
-} from '@/shared/types/settings'
+  SettingsService,
+} from '@/shared/services/settings'
+import type { AppLocale, AppSettings } from '@/shared/types/settings'
 
 interface SettingsContextProps {
   settings: AppSettings
@@ -29,7 +27,9 @@ const SettingsContext = createContext<SettingsContextProps | undefined>(
 )
 
 export const SettingsProvider = ({ children }: { children: ReactNode }) => {
-  const [settings, setSettings] = useState<AppSettings>(DEFAULT_APP_SETTINGS)
+  const [settings, setSettings] = useState<AppSettings>(() =>
+    SettingsService.getCached(),
+  )
   const [ready, setReady] = useState(false)
 
   useEffect(() => {

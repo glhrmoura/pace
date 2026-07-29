@@ -35,7 +35,7 @@ const ptBR: Messages = {
   'pomodoro.focus': 'Foco',
   'pomodoro.short': 'Curto',
   'pomodoro.long': 'Longo',
-  'pomodoro.rounds': 'Rounds',
+  'pomodoro.rounds': 'Ciclos',
   'pomodoro.start': 'Iniciar pomodoro',
   'pomodoro.untilBreak': 'Até a pausa',
   'pomodoro.breakTime': 'Hora da pausa!',
