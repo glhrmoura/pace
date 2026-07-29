@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useSettings } from '@/shared/contexts/settings'
 import { APP_LOCALES, type AppLocale } from '@/shared/types/settings'
 import type { MessageKey } from '@/shared/i18n/types'
@@ -41,18 +42,25 @@ const SettingsPage = () => {
         <p className="m-0 mt-1 text-xs text-grey-muted">
           {t('settings.languageHint')}
         </p>
-        <select
-          className="mt-3 h-11 w-full cursor-pointer rounded-xl border border-grey-border bg-white px-3 text-sm font-semibold text-navy outline-none"
-          value={settings.locale}
-          aria-label={t('settings.language')}
-          onChange={({ target }) => setLocale(target.value as AppLocale)}
-        >
-          {APP_LOCALES.map((locale) => (
-            <option key={locale} value={locale}>
-              {t(`settings.locale.${locale}` as MessageKey)}
-            </option>
-          ))}
-        </select>
+        <div className="relative mt-3">
+          <select
+            className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-grey-border bg-white pr-10 pl-3 text-sm font-semibold text-navy outline-none"
+            value={settings.locale}
+            aria-label={t('settings.language')}
+            onChange={({ target }) => setLocale(target.value as AppLocale)}
+          >
+            {APP_LOCALES.map((locale) => (
+              <option key={locale} value={locale}>
+                {t(`settings.locale.${locale}` as MessageKey)}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            size={16}
+            strokeWidth={2.25}
+            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-navy"
+          />
+        </div>
       </div>
     </div>
   )
