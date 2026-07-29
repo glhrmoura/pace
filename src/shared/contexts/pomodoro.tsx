@@ -98,6 +98,7 @@ export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
           start: duration,
         }),
       )
+      chrome.action.setBadgeText({ text: 'ON' })
       completingRef.current = false
     },
     [start, updateSession],
@@ -158,6 +159,8 @@ export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
     completingRef.current = true
     finish()
     updateSession(null)
+    chrome.action.setBadgeBackgroundColor({ color: '#051A2A' })
+    chrome.action.setBadgeText({ text: '' })
     completingRef.current = false
   }, [finish, updateSession])
 
@@ -203,6 +206,7 @@ export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
 
       sessionRef.current = storedSession
       setSession(storedSession)
+      chrome.action.setBadgeText({ text: 'ON' })
 
       if (storedSession.pausedAt) {
         setTime(remaining)
