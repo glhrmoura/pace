@@ -6,7 +6,7 @@ export default defineManifest({
   version: packageJson.version,
   name: 'Pace: Take control of your time',
   description:
-    'A browser extension with stopwatch, timer, and pomodoro to track time, customize breaks, and increase productivity through personal workflows.',
+    'Track time with stopwatch, timer, and pomodoro. Customize breaks and boost productivity.',
   author: {
     email: 'mouraggui@gmail.com',
   },
