@@ -19,14 +19,14 @@ const Component = () => {
         label: 'Stopwatch',
       },
       {
-        id: 'timer',
-        icon: <Timer size={15} strokeWidth={2.25} />,
-        label: 'Timer',
-      },
-      {
         id: 'pomodoro',
         icon: <Flame size={15} strokeWidth={2.25} />,
         label: 'Pomodoro',
+      },
+      {
+        id: 'timer',
+        icon: <Timer size={15} strokeWidth={2.25} />,
+        label: 'Timer',
       },
     ],
     [],
@@ -35,8 +35,8 @@ const Component = () => {
   const panels = useMemo(
     () => [
       <StopwatchPage key="stopwatch" />,
-      <TimerPage key="timer" />,
       <PomodoroPage key="pomodoro" />,
+      <TimerPage key="timer" />,
     ],
     [],
   )
