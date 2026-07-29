@@ -8,13 +8,11 @@ import {
 } from 'react'
 import type { ReactNode } from 'react'
 import { useCounter } from '@/shared/hooks/counter'
-import {
-  DEFAULT_POMODORO_SETTINGS,
-  Pomodoro,
-} from '@/shared/models/pomodoro'
+import { DEFAULT_POMODORO_SETTINGS } from '@/shared/models/pomodoro'
 import { PomodoroService } from '@/shared/services/pomodoro'
+import { PomodoroRuntime } from '@/shared/services/pomodoro.runtime'
+import { getRemainingMs } from '@/shared/utils/pomodoro'
 import type {
-  PomodoroPhase,
   PomodoroSession,
   PomodoroSettings,
 } from '@/shared/types/pomodoro'
@@ -35,31 +33,23 @@ const PomodoroContext = createContext<PomodoroContextProps | undefined>(
   undefined,
 )
 
-const phaseDurationMs = (
-  phase: PomodoroPhase,
-  settings: PomodoroSettings,
+const sameSession = (
+  left: PomodoroSession | null,
+  right: PomodoroSession | null,
 ) => {
-  if (phase === 'focus') return settings.focusMinutes * 60 * 1000
-  if (phase === 'shortBreak') return settings.shortBreakMinutes * 60 * 1000
-  return settings.longBreakMinutes * 60 * 1000
-}
+  if (left === right) return true
+  if (!left || !right) return false
 
-const nextPhase = (
-  session: PomodoroSession,
-  settings: PomodoroSettings,
-): { phase: PomodoroPhase; round: number } => {
-  if (session.phase === 'focus') {
-    if (session.round >= settings.rounds) {
-      return { phase: 'longBreak', round: session.round }
-    }
-    return { phase: 'shortBreak', round: session.round }
-  }
-
-  if (session.phase === 'longBreak') {
-    return { phase: 'focus', round: 1 }
-  }
-
-  return { phase: 'focus', round: session.round + 1 }
+  return (
+    left.id === right.id &&
+    left.phase === right.phase &&
+    left.round === right.round &&
+    left.createdAt === right.createdAt &&
+    left.pausedAt === right.pausedAt &&
+    left.remaining === right.remaining &&
+    left.start === right.start &&
+    left.duration === right.duration
+  )
 }
 
 export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
@@ -68,40 +58,34 @@ export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
   )
   const [session, setSession] = useState<PomodoroSession | null>(null)
   const sessionRef = useRef<PomodoroSession | null>(null)
-  const settingsRef = useRef(settings)
-  const completingRef = useRef(false)
 
   const { start, pause, time, finish, setTime } = useCounter({
     down: true,
   })
 
-  const updateSession = useCallback((next: PomodoroSession | null) => {
-    sessionRef.current = next
-    setSession(next)
-    void PomodoroService.setCurrent(next)
-  }, [])
+  const applySession = useCallback(
+    (next: PomodoroSession | null) => {
+      if (sameSession(sessionRef.current, next)) return
 
-  const beginPhase = useCallback(
-    (phase: PomodoroPhase, round: number, nextSettings: PomodoroSettings) => {
-      const duration = phaseDurationMs(phase, nextSettings)
-      if (duration <= 0) {
-        completingRef.current = false
+      sessionRef.current = next
+      setSession(next)
+
+      if (!next) {
+        finish()
         return
       }
 
-      start(duration)
-      updateSession(
-        new Pomodoro({
-          phase,
-          round,
-          duration,
-          start: duration,
-        }),
-      )
-      chrome.action.setBadgeText({ text: 'ON' })
-      completingRef.current = false
+      const remaining = getRemainingMs(next)
+      setTime(remaining)
+
+      if (next.pausedAt) {
+        pause()
+        return
+      }
+
+      start(remaining)
     },
-    [start, updateSession],
+    [finish, pause, setTime, start],
   )
 
   const updateSettings = useCallback((next: PomodoroSettings) => {
@@ -111,115 +95,43 @@ export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
       longBreakMinutes: Math.max(1, Math.min(next.longBreakMinutes, 60)),
       rounds: Math.max(1, Math.min(next.rounds, 12)),
     }
-    settingsRef.current = normalized
     setSettings(normalized)
     void PomodoroService.setSettings(normalized)
   }, [])
 
-  const startPomodoro = useCallback(() => {
-    completingRef.current = false
-    beginPhase('focus', 1, settingsRef.current)
-  }, [beginPhase])
+  const startPomodoro = useCallback(async () => {
+    const next = await PomodoroRuntime.start()
+    applySession(next)
+  }, [applySession])
 
-  const playPomodoro = useCallback(() => {
-    const current = sessionRef.current
-    if (!current) return
+  const playPomodoro = useCallback(async () => {
+    const next = await PomodoroRuntime.resume()
+    applySession(next ?? null)
+  }, [applySession])
 
-    const remaining = current.remaining || 0
-    if (remaining <= 0) return
+  const pausePomodoro = useCallback(async () => {
+    const next = await PomodoroRuntime.pause()
+    applySession(next ?? null)
+  }, [applySession])
 
-    start(remaining)
-    updateSession({
-      ...current,
-      pausedAt: 0,
-      remaining: 0,
-      createdAt: Date.now(),
-      start: remaining,
-    })
-  }, [start, updateSession])
+  const cancelPomodoro = useCallback(async () => {
+    await PomodoroRuntime.cancel()
+    applySession(null)
+  }, [applySession])
 
-  const pausePomodoro = useCallback(() => {
-    const current = sessionRef.current
-    if (!current) return
-
-    const now = Date.now()
-    const timeElapsed = now - (current.createdAt || 0)
-    const remaining = Math.max((current.start || 0) - timeElapsed, 0)
-
-    pause()
-    setTime(remaining)
-    updateSession({
-      ...current,
-      remaining,
-      pausedAt: now,
-    })
-  }, [pause, setTime, updateSession])
-
-  const cancelPomodoro = useCallback(() => {
-    completingRef.current = true
-    finish()
-    updateSession(null)
-    chrome.action.setBadgeBackgroundColor({ color: '#051A2A' })
-    chrome.action.setBadgeText({ text: '' })
-    completingRef.current = false
-  }, [finish, updateSession])
-
-  const advancePhase = useCallback(() => {
-    const current = sessionRef.current
-    if (!current || completingRef.current) return
-
-    completingRef.current = true
-    const next = nextPhase(current, settingsRef.current)
-    beginPhase(next.phase, next.round, settingsRef.current)
-  }, [beginPhase])
-
-  const skipPomodoro = useCallback(() => {
-    advancePhase()
-  }, [advancePhase])
+  const skipPomodoro = useCallback(async () => {
+    const next = await PomodoroRuntime.skip()
+    applySession(next)
+  }, [applySession])
 
   useEffect(() => {
     let cancelled = false
 
     const load = async () => {
-      const { settings: storedSettings, current: storedSession } =
-        await PomodoroService.data()
-
+      const synced = await PomodoroRuntime.syncFromStorage()
       if (cancelled) return
-
-      settingsRef.current = storedSettings
-      setSettings(storedSettings)
-
-      if (!storedSession) return
-
-      const timeElapsed = storedSession.pausedAt
-        ? storedSession.pausedAt - (storedSession.createdAt || 0)
-        : Date.now() - (storedSession.createdAt || 0)
-
-      const remaining = (storedSession.start || 0) - timeElapsed
-
-      if (remaining <= 0) {
-        sessionRef.current = storedSession
-        const next = nextPhase(storedSession, storedSettings)
-        beginPhase(next.phase, next.round, storedSettings)
-        return
-      }
-
-      sessionRef.current = storedSession
-      setSession(storedSession)
-      chrome.action.setBadgeText({ text: 'ON' })
-
-      if (storedSession.pausedAt) {
-        setTime(remaining)
-      } else {
-        start(remaining)
-        updateSession({
-          ...storedSession,
-          start: remaining,
-          createdAt: Date.now(),
-          remaining: 0,
-          pausedAt: 0,
-        })
-      }
+      setSettings(synced.settings)
+      applySession(synced.current)
     }
 
     void load()
@@ -227,13 +139,45 @@ export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
     return () => {
       cancelled = true
     }
-  }, [beginPhase, setTime, start, updateSession])
+  }, [applySession])
 
   useEffect(() => {
-    if (time > 0 || !session || session.pausedAt || completingRef.current)
-      return
-    advancePhase()
-  }, [time, session, advancePhase])
+    const onStorage = (
+      changes: { [key: string]: chrome.storage.StorageChange },
+      area: string,
+    ) => {
+      if (area !== 'local' || !changes.pomodoro) return
+
+      const next = changes.pomodoro.newValue as
+        | { settings?: PomodoroSettings; current?: PomodoroSession | null }
+        | undefined
+
+      if (next?.settings) {
+        setSettings({ ...DEFAULT_POMODORO_SETTINGS, ...next.settings })
+      }
+
+      if (next && 'current' in next) {
+        applySession(next.current ?? null)
+      }
+    }
+
+    chrome.storage.onChanged.addListener(onStorage)
+    return () => {
+      chrome.storage.onChanged.removeListener(onStorage)
+    }
+  }, [applySession])
+
+  useEffect(() => {
+    if (time > 0 || !session || session.pausedAt) return
+
+    void chrome.runtime
+      .sendMessage({ type: 'pomodoro.completeIfDue' })
+      .then((response) => {
+        const next = response?.session as PomodoroSession | null | undefined
+        if (next) applySession(next)
+      })
+      .catch(() => {})
+  }, [time, session, applySession])
 
   return (
     <PomodoroContext.Provider
