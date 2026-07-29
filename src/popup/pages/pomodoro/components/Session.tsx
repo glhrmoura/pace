@@ -2,16 +2,14 @@ import { Pause, Play, SkipForward, X } from 'lucide-react'
 import Button from '@/popup/components/Button'
 import Ring from '@/popup/pages/pomodoro/components/Ring'
 import type {
-  PomodoroPhase,
+  PomodoroSession,
   PomodoroSettings,
 } from '@/shared/types/pomodoro'
 
 type SessionProps = {
   time?: number
-  duration: number
   playing: boolean
-  phase: PomodoroPhase
-  round: number
+  session: PomodoroSession
   settings: PomodoroSettings
   onPlay?: () => void
   onPause?: () => void
@@ -21,10 +19,8 @@ type SessionProps = {
 
 const Session = ({
   time = 0,
-  duration,
   playing,
-  phase,
-  round,
+  session,
   settings,
   onPlay = () => {},
   onPause = () => {},
@@ -35,9 +31,7 @@ const Session = ({
     <div className="flex flex-col gap-4">
       <Ring
         time={time}
-        duration={duration}
-        phase={phase}
-        round={round}
+        session={session}
         settings={settings}
         playing={playing}
       />

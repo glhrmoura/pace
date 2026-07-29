@@ -1,14 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import type {
   PomodoroPhase,
+  PomodoroSession,
   PomodoroSettings,
 } from '@/shared/types/pomodoro'
 
 type RingProps = {
   time: number
-  duration: number
-  phase: PomodoroPhase
-  round: number
+  session: PomodoroSession
   settings: PomodoroSettings
   playing: boolean
 }
@@ -38,48 +37,57 @@ const pointOnCircle = (
   }
 }
 
-const getCycleProgress = ({
-  phase,
-  round,
-  rounds,
-  time,
-  duration,
-  focusMinutes,
-  shortBreakMinutes,
-  longBreakMinutes,
-}: {
-  phase: PomodoroPhase
-  round: number
-  rounds: number
-  time: number
-  duration: number
-  focusMinutes: number
-  shortBreakMinutes: number
-  longBreakMinutes: number
-}) => {
-  const totalRounds = Math.max(rounds, 1)
-  const focusSec = Math.max(focusMinutes, 1) * 60
-  const breakSec =
-    (round >= totalRounds ? longBreakMinutes : shortBreakMinutes) * 60
-  const roundTotal = Math.max(focusSec + Math.max(breakSec, 1), 1)
-  const phaseElapsed = Math.min(Math.max(duration - time, 0), duration)
+const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
 
-  const withinRound =
-    phase === 'focus'
-      ? phaseElapsed / roundTotal
-      : Math.min((focusSec + phaseElapsed) / roundTotal, 1)
+const getPhaseRemainingMs = (
+  session: PomodoroSession,
+  now: number,
+) => {
+  if (session.pausedAt) {
+    return Math.max(session.remaining || 0, 0)
+  }
 
-  return Math.min((round - 1 + withinRound) / totalRounds, 1)
+  const started = session.start || 0
+  const createdAt = session.createdAt || now
+  return Math.max(started - (now - createdAt), 0)
 }
 
-const Ring = ({
-  time,
-  duration,
-  phase,
-  round,
-  settings,
-  playing,
-}: RingProps) => {
+const getProgress = (
+  session: PomodoroSession,
+  settings: PomodoroSettings,
+  now: number,
+) => {
+  const durationMs = Math.max(session.duration || 1, 1)
+  const remainingMs = getPhaseRemainingMs(session, now)
+  const periodElapsed = clamp01(1 - remainingMs / durationMs)
+
+  const totalRounds = Math.max(settings.rounds, 1)
+  const focusMs = Math.max(settings.focusMinutes, 1) * 60 * 1000
+  const breakMs =
+    (session.round >= totalRounds
+      ? settings.longBreakMinutes
+      : settings.shortBreakMinutes) *
+    60 *
+    1000
+  const roundTotal = Math.max(focusMs + Math.max(breakMs, 1), 1)
+  const phaseElapsedMs = Math.min(
+    Math.max(durationMs - remainingMs, 0),
+    durationMs,
+  )
+
+  const withinRound =
+    session.phase === 'focus'
+      ? phaseElapsedMs / roundTotal
+      : Math.min((focusMs + phaseElapsedMs) / roundTotal, 1)
+
+  const cycleProgress = clamp01(
+    (session.round - 1 + withinRound) / totalRounds,
+  )
+
+  return { periodElapsed, cycleProgress }
+}
+
+const Ring = ({ time, session, settings, playing }: RingProps) => {
   const size = 236
   const center = size / 2
   const trackStroke = 24
@@ -88,50 +96,58 @@ const Ring = ({
   const outerRadius = 110
   const circumference = 2 * Math.PI * trackRadius
   const outerCircumference = 2 * Math.PI * outerRadius
-  const total = Math.max(duration, 1)
-  const periodElapsed = Math.min(Math.max(1 - time / total, 0), 1)
-  const cycleProgress = getCycleProgress({
-    phase,
-    round,
-    rounds: settings.rounds,
-    time,
-    duration,
-    focusMinutes: settings.focusMinutes,
-    shortBreakMinutes: settings.shortBreakMinutes,
-    longBreakMinutes: settings.longBreakMinutes,
-  })
-  const progressDash = Math.max(periodElapsed * circumference, 0.01)
-  const outerDash = Math.max(cycleProgress * outerCircumference, 0.01)
-  const isFocus = phase === 'focus'
+
+  const [{ periodElapsed, cycleProgress }, setProgress] = useState(() =>
+    getProgress(session, settings, Date.now()),
+  )
+
+  useEffect(() => {
+    const sync = () => {
+      setProgress(getProgress(session, settings, Date.now()))
+    }
+
+    sync()
+
+    if (!playing) return
+
+    let frame = 0
+    const tick = () => {
+      sync()
+      frame = window.requestAnimationFrame(tick)
+    }
+
+    frame = window.requestAnimationFrame(tick)
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+    }
+  }, [
+    playing,
+    session.phase,
+    session.round,
+    session.duration,
+    session.start,
+    session.createdAt,
+    session.pausedAt,
+    session.remaining,
+    settings,
+  ])
+
+  const progressDash =
+    periodElapsed >= 1
+      ? circumference + 1
+      : Math.max(periodElapsed * circumference, 0.01)
+  const outerDash =
+    cycleProgress >= 1
+      ? outerCircumference + 1
+      : Math.max(cycleProgress * outerCircumference, 0.01)
+  const isFocus = session.phase === 'focus'
   const accent = isFocus ? '#f7552c' : '#0d2b40'
   const outerColor = isFocus ? '#ffc9a8' : '#c5d0d8'
   const markers = Array.from(
     { length: Math.max(settings.rounds, 1) },
     (_, i) => i + 1,
   )
-
-  const prevPeriodRef = useRef(periodElapsed)
-  const prevCycleRef = useRef(cycleProgress)
-  const shouldAnimatePeriod =
-    playing && periodElapsed >= prevPeriodRef.current - 0.0001
-  const shouldAnimateCycle =
-    playing && cycleProgress >= prevCycleRef.current - 0.0001
-
-  useEffect(() => {
-    prevPeriodRef.current = periodElapsed
-  }, [periodElapsed])
-
-  useEffect(() => {
-    prevCycleRef.current = cycleProgress
-  }, [cycleProgress])
-
-  const periodTransition = shouldAnimatePeriod
-    ? 'stroke-dasharray 1s linear'
-    : 'none'
-  const cycleTransition = shouldAnimateCycle
-    ? 'stroke-dasharray 1s linear'
-    : 'none'
-  const ballTransition = shouldAnimateCycle ? 'transform 1s linear' : 'none'
 
   return (
     <div className="relative mx-auto flex h-[236px] w-[236px] items-center justify-center">
@@ -170,7 +186,6 @@ const Ring = ({
           strokeLinecap="butt"
           strokeDasharray={`${outerDash} ${outerCircumference}`}
           transform={`rotate(-90 ${center} ${center})`}
-          style={{ transition: cycleTransition }}
         />
 
         <circle
@@ -192,7 +207,6 @@ const Ring = ({
           strokeLinecap="butt"
           strokeDasharray={`${progressDash} ${circumference}`}
           transform={`rotate(-90 ${center} ${center})`}
-          style={{ transition: periodTransition }}
         />
 
         {markers.map((marker) => {
@@ -218,7 +232,6 @@ const Ring = ({
           style={{
             transform: `rotate(${cycleProgress * 360}deg)`,
             transformOrigin: `${center}px ${center}px`,
-            transition: ballTransition,
           }}
         >
           <circle
@@ -238,7 +251,7 @@ const Ring = ({
           {formatClock(time)}
         </p>
         <p className="m-0 mt-2 text-[12px] font-medium text-grey-muted">
-          {playing ? phaseCopy[phase] : 'Paused'}
+          {playing ? phaseCopy[session.phase] : 'Paused'}
         </p>
       </div>
     </div>

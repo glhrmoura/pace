@@ -19,9 +19,7 @@ const PomodoroPage = () => {
     return (
       <Session
         time={time}
-        duration={(session.duration || 0) / 1000}
-        phase={session.phase}
-        round={session.round}
+        session={session}
         settings={settings}
         playing={!session.pausedAt}
         onPlay={playPomodoro}
