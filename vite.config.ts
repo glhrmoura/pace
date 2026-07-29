@@ -19,5 +19,10 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        offscreen: path.resolve(rootDir, 'src/offscreen/index.html'),
+      },
+    },
   },
 })
