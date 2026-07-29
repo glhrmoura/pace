@@ -16,7 +16,7 @@ export const phaseDurationMs = (
 export const nextPhase = (
   session: PomodoroSession,
   settings: PomodoroSettings,
-): { phase: PomodoroPhase; round: number } => {
+): { phase: PomodoroPhase; round: number } | null => {
   if (session.phase === 'focus') {
     if (session.round >= settings.rounds) {
       return { phase: 'longBreak', round: session.round }
@@ -25,7 +25,7 @@ export const nextPhase = (
   }
 
   if (session.phase === 'longBreak') {
-    return { phase: 'focus', round: 1 }
+    return null
   }
 
   return { phase: 'focus', round: session.round + 1 }

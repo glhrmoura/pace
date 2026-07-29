@@ -50,7 +50,18 @@ const completeCurrentPhase = async () => {
       if (!current || current.pausedAt) return null
 
       const next = nextPhase(current, settings)
-      await PomodoroNotification.notifyPhaseComplete(current.phase, next.phase)
+      await PomodoroNotification.notifyPhaseComplete(
+        current.phase,
+        next?.phase ?? null,
+      )
+
+      if (!next) {
+        await PomodoroAlarm.clear()
+        await PomodoroService.setCurrent(null)
+        clearBadge()
+        return null
+      }
+
       return beginPhase(next.phase, next.round)
     } finally {
       phaseTransition = null

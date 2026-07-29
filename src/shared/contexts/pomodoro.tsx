@@ -173,8 +173,10 @@ export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
     void chrome.runtime
       .sendMessage({ type: 'pomodoro.completeIfDue' })
       .then((response) => {
-        const next = response?.session as PomodoroSession | null | undefined
-        if (next) applySession(next)
+        if (!response || !('session' in response)) return
+        applySession(
+          (response.session as PomodoroSession | null | undefined) ?? null,
+        )
       })
       .catch(() => {})
   }, [time, session, applySession])

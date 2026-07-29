@@ -45,8 +45,8 @@ const en: Messages = {
   'notify.focusLong': 'Time for a long break',
   'notify.breakTitle': 'Break over',
   'notify.breakBody': 'Back to focus',
-  'notify.longBreakTitle': 'Long break over',
-  'notify.longBreakBody': 'Starting a new cycle',
+  'notify.longBreakTitle': 'Pomodoro complete',
+  'notify.longBreakBody': 'All rounds finished',
 }
 
 export default en

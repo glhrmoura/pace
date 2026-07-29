@@ -45,8 +45,8 @@ const ptBR: Messages = {
   'notify.focusLong': 'Hora de uma pausa longa',
   'notify.breakTitle': 'Pausa encerrada',
   'notify.breakBody': 'De volta ao foco',
-  'notify.longBreakTitle': 'Pausa longa encerrada',
-  'notify.longBreakBody': 'Começando um novo ciclo',
+  'notify.longBreakTitle': 'Pomodoro concluído',
+  'notify.longBreakBody': 'Todos os ciclos finalizados',
 }
 
 export default ptBR

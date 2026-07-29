@@ -57,11 +57,10 @@ const Component = () => {
         onBack={() => setView('home')}
       />
       <main className="p-4">
-        {view === 'settings' ? (
-          <SettingsPage />
-        ) : (
+        <div className={view === 'home' ? undefined : 'hidden'}>
           <Tabs panels={panels} tabs={tabs} />
-        )}
+        </div>
+        {view === 'settings' ? <SettingsPage /> : null}
       </main>
     </div>
   )

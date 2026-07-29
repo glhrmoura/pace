@@ -5,7 +5,7 @@ import { SettingsService } from '@/shared/services/settings'
 
 const phaseNotice = async (
   completed: PomodoroPhase,
-  next: PomodoroPhase,
+  next: PomodoroPhase | null,
 ): Promise<{ title: string; message: string }> => {
   const { locale } = await SettingsService.get()
 
@@ -34,7 +34,7 @@ const phaseNotice = async (
 
 const notifyPhaseComplete = async (
   completed: PomodoroPhase,
-  next: PomodoroPhase,
+  next: PomodoroPhase | null,
 ) => {
   const settings = await SettingsService.get()
   if (!settings.notificationsEnabled) return

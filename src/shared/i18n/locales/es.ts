@@ -45,8 +45,8 @@ const es: Messages = {
   'notify.focusLong': 'Hora de un descanso largo',
   'notify.breakTitle': 'Descanso terminado',
   'notify.breakBody': 'Vuelve al enfoque',
-  'notify.longBreakTitle': 'Descanso largo terminado',
-  'notify.longBreakBody': 'Comenzando un nuevo ciclo',
+  'notify.longBreakTitle': 'Pomodoro completado',
+  'notify.longBreakBody': 'Todos los ciclos finalizados',
 }
 
 export default es
