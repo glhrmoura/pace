@@ -4,7 +4,7 @@ import packageJson from './package.json' with { type: 'json' }
 export default defineManifest({
   manifest_version: 3,
   version: packageJson.version,
-  name: 'Pace: Take control of your time',
+  name: 'Pace: Stopwatch & Pomodoro',
   description:
     'Track time with stopwatch, timer, and pomodoro. Customize breaks and boost productivity.',
   author: {
