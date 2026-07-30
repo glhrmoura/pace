@@ -1,7 +1,7 @@
 import type { Messages } from '@/shared/i18n/types'
 
 const ptBR: Messages = {
-  'app.tagline': 'Assuma o controle do seu tempo',
+  'app.tagline': 'Cronômetro & Pomodoro',
   'tabs.stopwatch': 'Cronômetro',
   'tabs.pomodoro': 'Pomodoro',
   'tabs.timer': 'Timer',
