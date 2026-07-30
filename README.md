@@ -5,13 +5,13 @@
   />
 </p>
 
-## Pace: Take control of your time
+## Pace: Stopwatch & Pomodoro
 
 Chrome Extension with stopwatch, timer, and pomodoro to track time, customize breaks, and increase productivity through personal workflows.
 
 ### Chrome Web Store
 
-[**Pace: Take control of your time**](https://chromewebstore.google.com/detail/pace-take-control-of-your/mnccaclnbfbldadhkfcemlmkceimlhge)
+[**Pace: Stopwatch & Pomodoro**](https://chromewebstore.google.com/detail/pace-take-control-of-your/mnccaclnbfbldadhkfcemlmkceimlhge)
 
 ### License
 
