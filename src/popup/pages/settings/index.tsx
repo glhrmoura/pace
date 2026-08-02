@@ -137,31 +137,29 @@ const SettingsPage = () => {
             <ChevronDown
               size={16}
               strokeWidth={2.25}
-              className={`shrink-0 text-grey-muted transition-transform duration-200 ${developerOpen ? 'rotate-180' : ''}`}
+              className={`shrink-0 text-grey-muted transition-transform duration-200 ease-out ${developerOpen ? 'rotate-180' : ''}`}
             />
           </button>
           <div
-            className={`grid transition-[grid-template-rows] duration-200 ease-out ${developerOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+            className={`overflow-hidden transition-[max-height,opacity] duration-200 ease-out ${developerOpen ? 'max-h-24 opacity-100' : 'max-h-0 opacity-0'}`}
           >
-            <div className="overflow-hidden">
-              <div className="flex flex-col gap-0.5 border-t border-grey-border px-2 pt-1 pb-1.5">
-                <a
-                  href={DEVELOPER_GITHUB}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm text-grey-muted no-underline transition hover:bg-black/[0.04] hover:text-navy"
-                >
-                  <Github size={16} strokeWidth={2.25} className="shrink-0" />
-                  GitHub
-                </a>
-                <a
-                  href={`mailto:${DEVELOPER_EMAIL}`}
-                  className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm text-grey-muted no-underline transition hover:bg-black/[0.04] hover:text-navy"
-                >
-                  <Mail size={16} strokeWidth={2.25} className="shrink-0" />
-                  <span className="truncate">{DEVELOPER_EMAIL}</span>
-                </a>
-              </div>
+            <div className="flex flex-col gap-0.5 border-t border-grey-border px-2 pt-1 pb-1.5">
+              <a
+                href={DEVELOPER_GITHUB}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm text-grey-muted no-underline transition hover:bg-black/[0.08] hover:text-navy"
+              >
+                <Github size={16} strokeWidth={2.25} className="shrink-0" />
+                GitHub
+              </a>
+              <a
+                href={`mailto:${DEVELOPER_EMAIL}`}
+                className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm text-grey-muted no-underline transition hover:bg-black/[0.08] hover:text-navy"
+              >
+                <Mail size={16} strokeWidth={2.25} className="shrink-0" />
+                <span className="truncate">{DEVELOPER_EMAIL}</span>
+              </a>
             </div>
           </div>
         </div>
