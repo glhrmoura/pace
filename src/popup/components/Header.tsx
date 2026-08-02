@@ -22,7 +22,7 @@ const Header = ({ view, onOpenSettings, onBack }: HeaderProps) => {
           {isSettings ? t('settings.title') : 'Pace'}
         </h1>
         <p className="m-0 text-[11px] font-medium text-white/80">
-          {isSettings ? 'Pace' : t('app.tagline')}
+          {isSettings ? t('settings.subtitle') : t('app.tagline')}
         </p>
       </div>
       {isSettings ? (
