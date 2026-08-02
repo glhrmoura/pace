@@ -14,8 +14,8 @@ const Header = ({ view, onOpenSettings, onBack }: HeaderProps) => {
 
   return (
     <header className="flex items-center gap-2.5 border-b border-grey-border bg-orange px-4 py-3">
-      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
-        <LogoIcon size={18} />
+      <div className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border-none bg-white/15">
+        <LogoIcon size={26} />
       </div>
       <div className="min-w-0 flex-1">
         <h1 className="m-0 text-sm font-semibold tracking-tight text-white">
@@ -29,7 +29,7 @@ const Header = ({ view, onOpenSettings, onBack }: HeaderProps) => {
         <button
           type="button"
           aria-label={t('common.back')}
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-none bg-white/15 text-white outline-none transition hover:bg-white/25"
+          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-none bg-white/15 text-white outline-none transition hover:bg-white/25"
           onClick={onBack}
         >
           <ArrowLeft size={18} strokeWidth={2.25} />
@@ -38,7 +38,7 @@ const Header = ({ view, onOpenSettings, onBack }: HeaderProps) => {
         <button
           type="button"
           aria-label={t('common.settings')}
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-none bg-white/15 text-white outline-none transition hover:bg-white/25"
+          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-none bg-white/15 text-white outline-none transition hover:bg-white/25"
           onClick={onOpenSettings}
         >
           <Settings size={18} strokeWidth={2.25} />
