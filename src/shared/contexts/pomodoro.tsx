@@ -94,6 +94,7 @@ export const PomodoroProvider = ({ children }: { children: ReactNode }) => {
       shortBreakMinutes: Math.max(1, Math.min(next.shortBreakMinutes, 30)),
       longBreakMinutes: Math.max(1, Math.min(next.longBreakMinutes, 60)),
       rounds: Math.max(1, Math.min(next.rounds, 12)),
+      autoAdvance: next.autoAdvance !== false,
     }
     setSettings(normalized)
     void PomodoroService.setSettings(normalized)

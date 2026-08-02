@@ -10,6 +10,7 @@ export const DEFAULT_POMODORO_SETTINGS: PomodoroSettings = {
   shortBreakMinutes: 5,
   longBreakMinutes: 15,
   rounds: 4,
+  autoAdvance: true,
 }
 
 export class Pomodoro implements PomodoroSession {

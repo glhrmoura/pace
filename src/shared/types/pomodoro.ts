@@ -5,6 +5,7 @@ export interface PomodoroSettings {
   shortBreakMinutes: number
   longBreakMinutes: number
   rounds: number
+  autoAdvance: boolean
 }
 
 export interface PomodoroSession {

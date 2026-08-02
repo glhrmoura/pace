@@ -41,25 +41,46 @@ const beginPhase = async (
   return session
 }
 
-const completeCurrentPhase = async () => {
+const completeCurrentPhase = async ({
+  forceAdvance = false,
+}: { forceAdvance?: boolean } = {}) => {
   if (phaseTransition) return phaseTransition
 
   phaseTransition = (async () => {
     try {
       const { settings, current } = await PomodoroService.data()
-      if (!current || current.pausedAt) return null
+      if (!current) return null
+      if (current.pausedAt && !forceAdvance) return null
 
       const next = nextPhase(current, settings)
-      await PomodoroNotification.notifyPhaseComplete(
-        current.phase,
-        next?.phase ?? null,
-      )
+      const alreadyWaiting =
+        Boolean(current.pausedAt) && (current.remaining || 0) <= 0
+
+      if (!alreadyWaiting) {
+        await PomodoroNotification.notifyPhaseComplete(
+          current.phase,
+          next?.phase ?? null,
+        )
+      }
 
       if (!next) {
         await PomodoroAlarm.clear()
         await PomodoroService.setCurrent(null)
         clearBadge()
         return null
+      }
+
+      if (!settings.autoAdvance && !forceAdvance) {
+        await PomodoroAlarm.clear()
+        const waiting: PomodoroSession = {
+          ...current,
+          remaining: 0,
+          pausedAt: Date.now(),
+          start: 0,
+        }
+        await PomodoroService.setCurrent(waiting)
+        setActiveBadge()
+        return waiting
       }
 
       return beginPhase(next.phase, next.round)
@@ -109,7 +130,7 @@ const resume = async () => {
 
   const remaining = current.remaining || 0
   if (remaining <= 0) {
-    return completeCurrentPhase()
+    return completeCurrentPhase({ forceAdvance: true })
   }
 
   const resumed: PomodoroSession = {
@@ -137,7 +158,7 @@ const skip = async () => {
   if (!current) return null
 
   await PomodoroAlarm.clear()
-  return completeCurrentPhase()
+  return completeCurrentPhase({ forceAdvance: true })
 }
 
 const handleAlarm = async (name: string) => {
