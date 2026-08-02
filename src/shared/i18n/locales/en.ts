@@ -1,12 +1,12 @@
 import type { Messages } from '@/shared/i18n/types'
 
 const en: Messages = {
-  'app.tagline': 'Stopwatch & Pomodoro',
+  'app.tagline': 'Stopwatch and Pomodoro',
   'tabs.stopwatch': 'Stopwatch',
   'tabs.pomodoro': 'Pomodoro',
   'tabs.timer': 'Timer',
   'settings.title': 'Settings',
-  'settings.subtitle': 'Preferences & options',
+  'settings.subtitle': 'Preferences and options',
   'settings.general': 'General',
   'settings.pomodoro': 'Pomodoro',
   'settings.notifications': 'Notifications',

@@ -5,13 +5,13 @@
   />
 </p>
 
-## Pace: Stopwatch & Pomodoro
+## Pace: Stopwatch and Pomodoro
 
-Chrome Extension with stopwatch, timer, and pomodoro to track time, customize breaks, and increase productivity through personal workflows.
+Chrome extension for focused time management. Use a stopwatch for elapsed time, countdown timers for tasks, and pomodoro sessions with custom focus and break lengths. Choose auto-advance between phases or continue manually, get notified when a phase ends, and switch language in settings.
 
 ### Chrome Web Store
 
-[**Pace: Stopwatch & Pomodoro**](https://chromewebstore.google.com/detail/pace-take-control-of-your/mnccaclnbfbldadhkfcemlmkceimlhge)
+[**Pace: Stopwatch and Pomodoro**](https://chromewebstore.google.com/detail/pace-take-control-of-your/mnccaclnbfbldadhkfcemlmkceimlhge)
 
 ### License
 

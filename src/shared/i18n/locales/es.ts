@@ -1,7 +1,7 @@
 import type { Messages } from '@/shared/i18n/types'
 
 const es: Messages = {
-  'app.tagline': 'Cronómetro & Pomodoro',
+  'app.tagline': 'Cronómetro y Pomodoro',
   'tabs.stopwatch': 'Cronómetro',
   'tabs.pomodoro': 'Pomodoro',
   'tabs.timer': 'Temporizador',
