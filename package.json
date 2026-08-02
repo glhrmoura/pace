@@ -1,10 +1,10 @@
 {
   "name": "pace",
   "private": true,
-  "version": "0.2.5",
+  "version": "0.2.4",
   "type": "module",
   "author": "Guilherme Moura <mouraggui@gmail.com> (https://github.com/glhrmoura)",
-  "description": "A sleek and intuitive browser extension that helps you manage your time efficiently. Featuring a stopwatch, countdown timer, and pomodoro, it offers a simple, distraction-free interface tailored to your time management needs.",
+  "description": "Stopwatch, countdown timer, and pomodoro with auto-advance, phase notifications, and multi-language support in a simple browser extension.",
   "license": "MIT",
   "scripts": {
     "dev": "vite",
